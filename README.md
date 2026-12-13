@@ -36,6 +36,7 @@ VITE_SUPABASE_ANON_KEY=...
 | `bun run lint`      | Check the code with ESLint      |
 | `bun run lint:fix`  | Fix lint and formatting issues  |
 | `bun run typecheck` | Check types with TypeScript     |
+| `bun run test`      | Run the tests (Vitest)          |
 
 ## Where things are
 
@@ -44,4 +45,4 @@ VITE_SUPABASE_ANON_KEY=...
 - `src/locales/{it,en,es}.json` – all texts; update all three languages together
 - `public/images/` – images, in WebP
 
-Pushes and pull requests run lint, type check and build on GitHub Actions (`.github/workflows/ci.yml`).
+Pushes and pull requests run lint, type check, tests and build on GitHub Actions (`.github/workflows/ci.yml`). Dependabot opens a weekly pull request with dependency updates. Before each commit, a git hook (lefthook) fixes lint and formatting on the staged files.

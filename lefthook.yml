@@ -1,0 +1,9 @@
+# Git hooks managed by lefthook (https://lefthook.dev).
+# Installed by `bun install` through the "prepare" script.
+pre-commit:
+  jobs:
+    # Fix lint and formatting on the staged files, then re-stage them.
+    - name: eslint
+      glob: 'src/**/*.{ts,tsx}'
+      run: bunx eslint --fix {staged_files}
+      stage_fixed: true

@@ -1,6 +1,5 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-scroll'
 import Typography from '../../components/Ui/Typography'
 import useTypewriter from '../../hooks/useTypewriter'
 import { site } from '../../config/site'
@@ -31,24 +30,18 @@ const Home: React.FC = () => {
         </Typography>
 
         <div className="flex flex-wrap gap-3 mt-2">
-          <Link
-            to="contact"
+          <a
             href="#contact"
-            smooth
-            duration={500}
             className="cursor-pointer px-5 py-2.5 rounded-lg bg-blue-600 dark:bg-blue-500 text-white font-bold hover:bg-blue-700 dark:hover:bg-blue-400 transition-colors duration-300"
           >
             {t('home.contactMe')}
-          </Link>
-          <Link
-            to="projects"
+          </a>
+          <a
             href="#projects"
-            smooth
-            duration={500}
             className="cursor-pointer px-5 py-2.5 rounded-lg border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors duration-300"
           >
             {t('home.seeProjects')}
-          </Link>
+          </a>
         </div>
       </div>
 

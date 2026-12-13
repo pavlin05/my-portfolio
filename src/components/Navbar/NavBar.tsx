@@ -3,10 +3,10 @@ import { FaBars, FaMagento, FaTimes } from 'react-icons/fa'
 import Typography from '../Ui/Typography'
 import { useTheme } from '../../hooks/useTheme.ts'
 import { FiMoon, FiSun } from 'react-icons/fi'
-import { Link } from 'react-scroll'
 import { useTranslation } from 'react-i18next'
+import useActiveSection from '../../hooks/useActiveSection'
 
-const navItems = ['home', 'aboutMe', 'skills', 'projects', 'contact']
+const navItems = ['home', 'aboutMe', 'skills', 'projects', 'contact'] as const
 
 const languages = [
   { code: 'it', label: 'IT', flag: '🇮🇹' },
@@ -20,6 +20,7 @@ const NavBar: React.FC = () => {
   const [langOpen, setLangOpen] = useState(false)
   const langRef = useRef<HTMLDivElement>(null)
   const { t, i18n } = useTranslation()
+  const activeSection = useActiveSection(navItems)
 
   const currentLang =
     languages.find((l) => l.code === i18n.resolvedLanguage) ?? languages[0]
@@ -61,19 +62,16 @@ const NavBar: React.FC = () => {
         <ul className="hidden lg:flex gap-6">
           {navItems.map((item) => (
             <li key={item} className="relative group">
-              <Link
-                to={item}
+              <a
                 href={`#${item}`}
-                spy={true}
-                smooth={true}
-                duration={500}
+                aria-current={activeSection === item ? 'location' : undefined}
                 className="relative px-2 py-2 text-gray-800 dark:text-gray-200 cursor-pointer
-                           transition-colors duration-300 hover:text-blue-600 dark:hover:text-blue-400"
-                activeClass="font-bold !text-blue-600"
+                           transition-colors duration-300 hover:text-blue-600 dark:hover:text-blue-400
+                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600"
               >
                 {t(`nav.${item}`)}
                 <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 group-hover:w-full" />
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -171,18 +169,15 @@ const NavBar: React.FC = () => {
       >
         {navItems.map((item) => (
           <li key={item} className="flex">
-            <Link
-              to={item}
+            <a
               href={`#${item}`}
-              spy={true}
-              smooth={true}
-              duration={500}
-              className="w-full text-gray-800 dark:text-gray-200 p-8 text-center"
-              activeClass="font-bold !text-blue-600 underline"
+              aria-current={activeSection === item ? 'location' : undefined}
+              className="w-full text-gray-800 dark:text-gray-200 p-8 text-center
+                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 aria-[current=location]:underline"
               onClick={() => setMenuOpen(false)}
             >
               {t(`nav.${item}`)}
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

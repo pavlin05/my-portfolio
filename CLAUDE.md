@@ -11,9 +11,14 @@ bun run preview    # preview production build
 bun run lint       # ESLint check
 bun run lint:fix   # ESLint with auto-fix
 bun run typecheck  # tsc --noEmit
+bun run test       # Vitest, once (test:watch to keep it running)
 ```
 
-There are no tests in this project. GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck and build on every push and PR.
+Tests use Vitest and sit next to the code (`*.test.ts`): `src/locales/locales.test.ts` checks that it/en/es have the same keys, `src/hooks/useTypewriter.test.ts` the typing animation. DOM tests use `// @vitest-environment happy-dom` (jsdom does not run under Bun).
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every push and PR. Dependabot (`.github/dependabot.yml`) opens a weekly PR on `development` with all minor/patch updates; majors come as separate PRs.
+
+A lefthook pre-commit hook (`lefthook.yml`, installed by `bun install` via the `prepare` script) runs `eslint --fix` on staged `src` files and re-stages them.
 
 ## Architecture
 
@@ -23,7 +28,7 @@ Single-page portfolio for Pablo Munoz, built with **React 19 + TypeScript + Vite
 
 Two route groups in `src/App.tsx`:
 
-- `/` — single-page portfolio with all sections stacked vertically; navigation uses `react-scroll` smooth-scrolling to section IDs (`home`, `aboutMe`, `skills`, `projects`, `contact`)
+- `/` — single-page portfolio with all sections stacked vertically; navigation uses plain `#id` links with native smooth scrolling (`scroll-behavior` and `scroll-padding-top` in `src/index.css`); `hooks/useActiveSection.ts` highlights the current section in the navbar. Section IDs: (`home`, `aboutMe`, `skills`, `projects`, `contact`)
   - `src/views/Services` exists but is a placeholder (hardcoded text, no translations). It is commented out in `App.tsx` and not in the navbar.
 - `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
 
