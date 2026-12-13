@@ -41,7 +41,7 @@ VITE_SUPABASE_ANON_KEY=...
 
 - `src/views/` – one folder per section (Home, AboutMe, Skills, Projects, Contact) and the Animio pages
 - `src/config/site.ts` – name, email and links, used everywhere on the site
-- `public/locales/{it,en,es}/translation.json` – all texts; update all three languages together
+- `src/locales/{it,en,es}.json` – all texts; update all three languages together
 - `public/images/` – images, in WebP
 
 Pushes and pull requests run lint, type check and build on GitHub Actions (`.github/workflows/ci.yml`).

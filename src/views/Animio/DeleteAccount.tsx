@@ -9,7 +9,8 @@ const DeleteAccount: React.FC = () => {
   useQueryLang()
 
   return (
-    <main className="max-w-3xl mx-auto px-6 py-12 ">
+    <main className="max-w-3xl mx-auto px-6 py-12">
+      <title>{t('animio.deleteAccount.title')}</title>
       <Typography variant="h1" className="text-2xl font-bold mb-6">
         {t('animio.deleteAccount.title')}
       </Typography>

@@ -18,7 +18,7 @@ const Home: React.FC = () => {
         <Typography variant="h1" bold className="text-4xl md:text-5xl">
           {t('home.title')}
         </Typography>
-        <Typography variant="h4" aria-hidden>
+        <Typography variant="p" className="text-xl font-medium" aria-hidden>
           &#60;&nbsp;
           <span className="text-blue-600 dark:text-blue-400 font-bold">
             {typed}

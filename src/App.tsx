@@ -1,5 +1,5 @@
-import React, { lazy, Suspense } from 'react'
-import { BrowserRouter, Outlet, Routes, Route } from 'react-router-dom'
+import React, { lazy } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from './views/Home/Home'
 import AboutMe from './views/AboutMe'
 import Skills from './views/Skills'
@@ -7,6 +7,8 @@ import Projects from './views/Projects'
 import Contact from './views/Contact'
 import NavBar from './components/Navbar'
 import Footer from './components/Footer'
+import SimpleLayout from './components/SimpleLayout/SimpleLayout'
+import NotFound from './views/NotFound/NotFound'
 
 // The Animio pages (and Supabase, used by ResetPassword) are loaded only
 // when one of them is opened, so portfolio visitors never download them.
@@ -36,17 +38,13 @@ const App: React.FC = () => {
               </>
             }
           />
-          <Route
-            path="/animio"
-            element={
-              <Suspense fallback={null}>
-                <Outlet />
-              </Suspense>
-            }
-          >
-            <Route path="privacy" element={<PrivacyPolicy />} />
-            <Route path="delete-account" element={<DeleteAccount />} />
-            <Route path="reset-password" element={<ResetPassword />} />
+          <Route element={<SimpleLayout />}>
+            <Route path="/animio">
+              <Route path="privacy" element={<PrivacyPolicy />} />
+              <Route path="delete-account" element={<DeleteAccount />} />
+              <Route path="reset-password" element={<ResetPassword />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

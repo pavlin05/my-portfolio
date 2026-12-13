@@ -25,13 +25,13 @@ Two route groups in `src/App.tsx`:
 
 - `/` — single-page portfolio with all sections stacked vertically; navigation uses `react-scroll` smooth-scrolling to section IDs (`home`, `aboutMe`, `skills`, `projects`, `contact`)
   - `src/views/Services` exists but is a placeholder (hardcoded text, no translations). It is commented out in `App.tsx` and not in the navbar.
-- `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset). They are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
+- `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
 
 ### Animio legal pages
 
 Animio is the owner's pet-care app (Expo / React Native + Supabase), published on the App Store and Google Play. `/animio/privacy` and `/animio/delete-account` are its **official** privacy policy and account-deletion pages: the app and both store listings link to them.
 
-- Texts live in `animio.privacy` and `animio.deleteAccount` in all three translation files; keep it/en/es in sync and update `animio.privacy.lastUpdatedDate` on every change.
+- Texts live in `animio.privacy` and `animio.deleteAccount` in all three translation files (`src/locales/*.json`); keep it/en/es in sync and update `animio.privacy.lastUpdatedDate` on every change.
 - The texts must match what the app actually collects (check the Animio app code) and the store declarations (Google Play Data safety, App Store privacy labels). A mismatch can get the app rejected and breaks GDPR disclosure.
 - Do not add facts that are not confirmed by the app code or the providers' own policies.
 
@@ -43,6 +43,7 @@ src/
   components/
     Navbar/        # sticky nav with dark mode toggle, language switcher, mobile/tablet drawer (below lg)
     Footer/        # footer with copyright, Animio privacy link, GitHub and LinkedIn
+    SimpleLayout/  # layout for standalone pages (Animio, 404)
     Ui/Typography/ # variant-based Typography component (tailwind-variants)
     Section/       # Section + SectionSeparator layout primitives
   config/
@@ -54,8 +55,8 @@ src/
   lib/
     supabase.ts    # Supabase client (used by Animio reset-password flow)
   i18n.ts          # i18next setup
+  locales/{it,en,es}.json  # all UI strings, bundled with the code
 public/
-  locales/{it,en,es}/translation.json  # all UI strings
   images/          # static images served at /images/* (WebP; og-image.jpg for link previews)
   sitemap.xml, robots.txt
 ```
@@ -70,7 +71,8 @@ public/
 ### Internationalisation
 
 - Languages: `it` (default/fallback), `en`, `es`. Detection order: `?lang=` query, saved choice (localStorage), browser
-- Translations loaded at runtime from `public/locales/{lang}/translation.json`
+- Translations are imported in `src/i18n.ts` from `src/locales/{lang}.json` (no HTTP request)
+- Page titles: React 19 `<title>` inside the page component (see `views/Animio/*`, `views/NotFound`); the home uses the `<title>` in `index.html`
 - Use the `useTranslation` hook and `t('key')` in components
 - To add a string, update all three translation files
 
@@ -93,4 +95,4 @@ ESLint + Prettier enforced: **single quotes, no semicolons**, `endOfLine: auto` 
 2. Wrap content with `<Section id="mySectionName">` from `src/components/Section/Section.tsx`
 3. Add the section ID to the `navItems` array in `src/components/Navbar/NavBar.tsx`
 4. Render the component inside `<main>` in `src/App.tsx`
-5. Add translation keys to all three `public/locales/*/translation.json` files
+5. Add translation keys to all three `src/locales/*.json` files

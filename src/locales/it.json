@@ -75,6 +75,14 @@
     "rights": "Tutti i diritti riservati.",
     "animioPrivacy": "Privacy Policy di Animio"
   },
+  "common": {
+    "backToSite": "Torna al sito"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "description": "La pagina che cerchi non esiste o è stata spostata.",
+    "backHome": "Torna alla home"
+  },
   "animio": {
     "privacy": {
       "title": "Privacy Policy – Animio",
