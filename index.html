@@ -1,17 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="utf-8"/>
-    <link rel="icon" href="/favicon.ico"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="theme-color" content="#000000"/>
+    <title>Pablo Munoz – Full Stack Developer</title>
     <meta
             name="description"
-            content="Web site created using Vite + React"
+            content="Portfolio di Pablo Munoz, sviluppatore Full Stack: React, TypeScript, React Native ed Expo per web e app mobile, Node.js per il backend."
     />
+    <link rel="canonical" href="https://www.pablo-munoz.com/"/>
+    <link rel="icon" href="/favicon.ico"/>
     <link rel="apple-touch-icon" href="/logo192.png"/>
     <link rel="manifest" href="/manifest.json"/>
-    <title>Pablo Munoz</title>
+    <meta name="theme-color" content="#2563eb"/>
+
+    <!-- Preview when the link is shared (LinkedIn, WhatsApp, Telegram, X...) -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Pablo Munoz"/>
+    <meta property="og:title" content="Pablo Munoz – Full Stack Developer"/>
+    <meta
+            property="og:description"
+            content="React, TypeScript, React Native, Expo e Node.js: progetti web e app mobile, tra cui Animio."
+    />
+    <meta property="og:url" content="https://www.pablo-munoz.com/"/>
+    <meta property="og:image" content="https://www.pablo-munoz.com/images/og-image.jpg"/>
+    <meta property="og:image:width" content="800"/>
+    <meta property="og:image:height" content="1066"/>
+    <meta property="og:locale" content="it_IT"/>
+    <meta property="og:locale:alternate" content="en_US"/>
+    <meta property="og:locale:alternate" content="es_ES"/>
+    <meta name="twitter:card" content="summary"/>
+
+    <!-- Apply the theme before the page paints, so it never flashes light first.
+         Same rule as src/hooks/useTheme.ts: saved choice, else system setting. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme')
+                var dark = saved ? saved === 'dark'
+                    : window.matchMedia('(prefers-color-scheme: dark)').matches
+                if (dark) document.documentElement.classList.add('dark')
+            } catch (e) {}
+        })()
+    </script>
 </head>
 <body>
 <div id="root"></div>

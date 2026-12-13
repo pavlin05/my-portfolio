@@ -4,14 +4,18 @@
     "aboutMe": "About Me",
     "skills": "Skills",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "language": "Change language",
+    "toggleTheme": "Toggle light/dark theme",
+    "toggleMenu": "Open or close the menu"
   },
   "home": {
     "title": "Hi, my name is Pablo",
     "frontend": "Frontend Developer ",
     "backend": "Backend Developer ",
     "description": "Welcome to my portfolio! I’m a Full Stack Developer specialized in React, Node.js, and React Native, with knowledge also in Vue.js. I build modern, intuitive, and high-performance web and mobile applications, turning ideas into complete digital experiences.",
-    "aboutMe": "About me"
+    "contactMe": "Contact me",
+    "seeProjects": "See my projects"
   },
   "aboutMe": {
     "title": "About me",
@@ -21,51 +25,61 @@
     "email": "Email address",
     "italy": "Italy",
     "dateOfBirth": "9 November, 1989",
-    "description": "Hi, my name is Pablo Munoz. I am a Frontend and Backend developer with experience in web applications based on HTML5, CSS3, ReactJS, ExpressJs, MongoDB, and MySQL. I am self-taught and eager to learn new technologies and expand my horizons."
+    "description": "I’m Pablo Munoz, a Full Stack Developer. I mainly work with React and TypeScript on the web and with React Native and Expo for mobile apps, and I use Node.js on the backend; I also know Vue.js. I designed and published Animio, a pet-care app available on the App Store and Google Play. I’m self-taught and always eager to learn new technologies and expand my horizons."
   },
   "skills": {
-    "title": "My Skills"
+    "title": "Skills",
+    "categories": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend",
+      "tools": "Tools"
+    }
   },
   "contact": {
-    "title": "Contact"
+    "title": "Contact",
+    "description": "Have a project, an opportunity or just a question? Get in touch."
   },
   "projects": {
     "title": "Projects",
     "animio": {
       "name": "Animio",
-      "description": "Animio is a mobile application designed to simplify the management of your pets' health. Whether you have dogs, cats, or other pets, you can organize all important information in one place. The app allows you to manage pet profiles with photos and custom data, record medical visits, vaccines, and treatments, find nearby veterinarians and clinics, and easily manage settings and preferences.",
+      "description": "Animio is a mobile app for managing your pets’ health. Whether you have dogs, cats or other pets, you keep all the important information in one place: profiles with photos, vet visits, medications, notes and reminders, plus a search for vets near you. It is available for iOS and Android.",
       "tagline": "Everything for your pets",
       "features": {
-        "title": "Features",
         "profiles": "Manage pet profiles with photos and custom data",
-        "visits": "Record medical visits, vaccines, and treatments",
-        "medicines": "Track medicines and personal notes",
+        "visits": "Record vet visits and vaccinations",
+        "medicines": "Manage medications, notes and reminders",
         "veterinarians": "Find nearby veterinarians and clinics"
       },
-      "technologies": "Technologies",
-      "appStore": "View on App Store"
+      "appStore": "Download on the App Store",
+      "googlePlay": "Get it on Google Play"
     },
     "fakestore": {
       "name": "FakeStore Vue App",
       "description": "Modern e-commerce application built with Vue 3, TypeScript, and Tailwind CSS. The app uses the Fake Store API to display products, manage cart, and provide a complete shopping experience. Includes features like product search, category filters, cart management, and checkout.",
       "tagline": "Modern e-commerce with Vue 3",
       "features": {
-        "title": "Features",
         "products": "Complete product catalog with search and filters",
         "cart": "Cart management with add/remove products",
         "responsive": "Responsive and mobile-friendly design",
         "api": "Integration with Fake Store API"
       },
-      "technologies": "Technologies",
       "liveDemo": "View Demo",
       "github": "View on GitHub"
-    }
+    },
+    "featuresTitle": "Features",
+    "technologiesTitle": "Technologies"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "animioPrivacy": "Animio Privacy Policy"
   },
   "animio": {
     "privacy": {
       "title": "Privacy Policy – Animio",
       "lastUpdated": "Last updated",
-      "lastUpdatedDate": "30 August 2025",
+      "lastUpdatedDate": "December 13, 2026",
       "index": "Index",
       "sections": {
         "intro": "Introduction",
@@ -84,15 +98,15 @@
       },
       "content": {
         "intro": "Animio respects user privacy and is committed to protecting personal data and information related to pets. This policy describes how data is collected, used, and protected when using the Animio app.",
-        "data": "Animio may collect: pet profile data (name, species/breed, age, sex, photos, notes), veterinary visit data, location if enabled, device technical data, and contact information if provided.",
-        "purpose": "Collected data is used to manage pet profiles, show nearby veterinarians, send reminders and notifications, improve app quality and security, and provide user support.",
-        "legal": "Data processing is based on: contract execution, consent for optional features, legitimate interest for security and improvement, and legal obligations.",
-        "sharing": "Personal data is not sold. Shared only with providers such as Supabase, mapping services (Apple/Google Maps), or messaging services needed for app functionality.",
-        "retention": "Data is retained for the time necessary to provide services and comply with legal obligations. Users may request data deletion at any time.",
+        "data": "Animio collects: account data (email; name and profile photo URL, received from Google or Facebook if you sign in with them, or the name entered by the user); pet data (name, species, breed, sex, birth date, weight, and optionally microchip number and photo); veterinary visits (date, time and visit type); medications (name, frequency, start date and time, and optionally dosage, treatment end date and notes); notes (title and text) linked to pets; location, only if enabled and while the app is open, which is not stored; installation data (a random ID generated by the app, which is not a hardware or advertising identifier and changes if you reinstall the app, platform, operating system version, device brand and model, app version, build and update, language, first and last use dates); diagnostic data (crash and error reports and performance metrics, with device model and operating system and app versions), which does not intentionally include account or pet content. Health data concerns pets, not people.",
+        "purpose": "Collected data is used to manage the account and pet profiles with visits, medications and notes, show nearby veterinarians, schedule reminders through local notifications on the device (push notifications are not used), count active users and see which devices and app versions are in use for support, compatibility and improvements, detect crashes, errors and performance issues, deliver app updates, and provide user support. Data is not used for advertising, profiling or tracking across apps.",
+        "legal": "Data processing is based on: contract execution for the account and app features, consent for optional features such as location, legitimate interest for installation and diagnostic data (app stability, security and improvement), and legal obligations.",
+        "sharing": "Personal data is not sold or used for advertising. It is shared only with providers needed for app functionality: Supabase (database, authentication and file storage, on servers in the European Union), Google (nearby vet search via the Google Places API, which receives the coordinates, Google sign-in and Google Maps on Android), Meta (Facebook sign-in), Apple (Apple Maps on iOS) and Expo (650 Industries, Inc., USA) for app updates and diagnostic data; Expo servers receive the IP address and app version when an update is downloaded. Appropriate safeguards apply to transfers outside the European Union: Expo participates in the EU-U.S. Data Privacy Framework.",
+        "retention": "Account and pet data is retained while the account is active. Installation data is deleted automatically together with the account. Diagnostic data is kept by Expo for a limited period, currently a few days. Location is not retained. Users can delete their account and associated data at any time from the account deletion page.",
         "security": "Communications between the app and server are secured via HTTPS/TLS, and technical and organizational measures are applied to protect data.",
         "rights": "Users have the right to access, modify, delete data, limit processing, object, request portability, or withdraw consent.",
         "minors": "The app is not intended for children under 14. Data of minors is not knowingly collected. Parents or guardians can request removal.",
-        "thirdparties": "The app may integrate third-party services that handle data according to their own policies.",
+        "thirdparties": "The providers listed under Data sharing (Supabase, Google, Meta, Apple, Expo) also process data according to their own privacy policies. The app does not include advertising SDKs or other analytics services.",
         "cookies": "The mobile app does not use cookies. The website may use technical or analytical cookies, manageable via the browser.",
         "contact": "Data controller: Pablo Munoz – Email: pablo.munoz05@hotmail.com – Website: https://www.pablo-munoz.com",
         "changes": "This Privacy Policy may be updated periodically. Changes will be posted on this page."
@@ -119,11 +133,13 @@
       "instructions": "In the email, include your username or registered email address to facilitate the deletion process.",
       "dataDeleted": "The data that will be deleted includes:",
       "dataItems": [
-        "Animal profiles (name, species, age, notes)",
+        "Account (email, name and profile photo)",
+        "Animal profiles (name, species, breed, sex, birth date, weight, microchip, photo)",
         "Veterinary visit history",
-        "Email / login"
+        "Medications and notes",
+        "App installation data (random ID, device, app version)"
       ],
-      "processing": "Data will be deleted within 30 days of the request. Once we receive your email, your account will enter the deletion process.",
+      "processing": "Data will be deleted within 30 days of the request. Once we receive your email, your account will enter the deletion process. Diagnostic data (crash and performance reports) is kept by Expo for only a few days and is then deleted automatically.",
       "contact": "You can contact us at the same address for any questions regarding your data.",
       "button": "Send Deletion Request"
     }

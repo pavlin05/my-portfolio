@@ -2,15 +2,19 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
+import { site } from '../../config/site'
 
 const AboutMe: React.FC = () => {
   const { t } = useTranslation()
 
   const information = [
-    { label: t('aboutMe.name'), text: 'Pablo Munoz' },
-    // { label: t('aboutMe.bornOn'), text: t('aboutMe.dateOfBirth') },
+    { label: t('aboutMe.name'), text: site.name },
     { label: t('aboutMe.residence'), text: t('aboutMe.italy') },
-    { label: t('aboutMe.email'), text: 'pablo.munoz05@hotmail.com' },
+    {
+      label: t('aboutMe.email'),
+      text: site.email,
+      href: `mailto:${site.email}`,
+    },
   ]
 
   return (
@@ -23,19 +27,29 @@ const AboutMe: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 place-items-start">
-        <div className="flex flex-col gap-4 h-full w-full">
-          {information.map((info, index) => (
-            <div key={index} className="flex">
-              <Typography variant="p" className="w-32" bold>
-                {info.label}:
-              </Typography>
-              <Typography variant="span">{info.text}</Typography>
+        <dl className="flex flex-col gap-4 w-full">
+          {information.map((info) => (
+            <div key={info.label} className="flex flex-wrap gap-x-4">
+              <dt className="w-36 font-bold text-gray-800 dark:text-gray-200">
+                {info.label}
+              </dt>
+              <dd className="text-gray-800 dark:text-gray-400 break-all">
+                {info.href ? (
+                  <a
+                    href={info.href}
+                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    {info.text}
+                  </a>
+                ) : (
+                  info.text
+                )}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        {/* Descrizione */}
-        <Typography className="text-justify">
+        <Typography className="leading-relaxed">
           {t('aboutMe.description')}
         </Typography>
       </div>

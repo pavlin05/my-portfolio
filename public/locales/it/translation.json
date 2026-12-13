@@ -1,71 +1,85 @@
 {
   "nav": {
     "home": "Home",
-    "aboutMe": "A proposito di me",
-    "skills": "Le mie competenze",
+    "aboutMe": "Chi sono",
+    "skills": "Competenze",
     "projects": "Progetti",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "language": "Cambia lingua",
+    "toggleTheme": "Cambia tema chiaro/scuro",
+    "toggleMenu": "Apri o chiudi il menu"
   },
   "home": {
-    "title": "Ciao, Mi chiamo Pablo",
+    "title": "Ciao, mi chiamo Pablo",
     "frontend": "Frontend Developer ",
     "backend": "Backend Developer ",
     "description": "Benvenuti nel mio portfolio! Sono uno sviluppatore Full Stack specializzato in React, Node.js e React Native, con conoscenze anche in Vue.js. Creo applicazioni web e mobile moderne, intuitive e performanti, trasformando idee in esperienze digitali complete.",
-    "aboutMe": "A propsito di me"
+    "contactMe": "Contattami",
+    "seeProjects": "Vedi i progetti"
   },
   "aboutMe": {
-    "title": "A proposito di me",
+    "title": "Chi sono",
     "name": "Nome",
     "bornOn": "Nato il",
     "residence": "Residenza",
     "email": "Indirizzo email",
     "italy": "Italia",
     "dateOfBirth": "9 novembre ,1989",
-    "description": "Ciao. mi chiamo Pablo Munoz, sono uno sviluppatore Frontend e Backend, ho conoscenza ed sperienza nello sviluppo di applicazioni web basati su HTM5, CSS3,\n            ReactJS, ExpressJs, MongoDB e MySql.\n            Sono una persona autodidatta con molta voglia di imparare nuove tecnologie ed espandere i miei orizzonti."
+    "description": "Sono Pablo Munoz, sviluppatore Full Stack. Lavoro soprattutto con React e TypeScript per il web e con React Native ed Expo per le app mobile, e uso Node.js per il backend; conosco anche Vue.js. Ho progettato e pubblicato Animio, un’app per la cura degli animali disponibile su App Store e Google Play. Sono autodidatta e ho sempre voglia di imparare nuove tecnologie e di ampliare i miei orizzonti."
   },
   "skills": {
-    "title": "Le mie Skills"
+    "title": "Competenze",
+    "categories": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend",
+      "tools": "Strumenti"
+    }
   },
   "contact": {
-    "title": "Contatti"
+    "title": "Contatti",
+    "description": "Hai un progetto, un’opportunità o semplicemente una domanda? Scrivimi."
   },
   "projects": {
     "title": "Progetti",
     "animio": {
       "name": "Animio",
-      "description": "Animio è un'applicazione mobile progettata per semplificare la gestione della salute dei tuoi animali domestici. Che tu abbia cani, gatti o altri pet, puoi organizzare tutte le informazioni importanti in un unico posto. L'app ti consente di gestire profili animali con foto e dati personalizzati, registrare visite mediche, vaccini e cure, trovare veterinari e cliniche vicino a te, e gestire facilmente impostazioni e preferenze.",
+      "description": "Animio è un’app mobile per gestire la salute dei tuoi animali domestici. Che tu abbia cani, gatti o altri animali, raccogli tutte le informazioni importanti in un unico posto: profili con foto, visite veterinarie, farmaci, note e promemoria, oltre alla ricerca dei veterinari vicino a te. È disponibile per iOS e Android.",
       "tagline": "Tutto per i tuoi animali",
       "features": {
-        "title": "Funzionalità",
         "profiles": "Gestire profili animali con foto e dati personalizzati",
-        "visits": "Registrare visite mediche, vaccini e cure",
-        "medicines": "Gestire medicine e note personali",
+        "visits": "Registrare visite veterinarie e vaccini",
+        "medicines": "Gestire farmaci, note e promemoria",
         "veterinarians": "Trovare veterinari e cliniche vicino a te"
       },
-      "technologies": "Tecnologie",
-      "appStore": "Visualizza su App Store"
+      "appStore": "Scarica dall’App Store",
+      "googlePlay": "Scarica da Google Play"
     },
     "fakestore": {
       "name": "FakeStore Vue App",
       "description": "Applicazione e-commerce moderna costruita con Vue 3, TypeScript e Tailwind CSS. L'app utilizza la Fake Store API per mostrare prodotti, gestire il carrello, e fornire un'esperienza di shopping completa. Include funzionalità come ricerca prodotti, filtri per categoria, gestione del carrello e checkout.",
       "tagline": "E-commerce moderno con Vue 3",
       "features": {
-        "title": "Funzionalità",
         "products": "Catalogo prodotti completo con ricerca e filtri",
         "cart": "Gestione del carrello con aggiunta/rimozione prodotti",
         "responsive": "Design responsive e mobile-friendly",
         "api": "Integrazione con Fake Store API"
       },
-      "technologies": "Tecnologie",
       "liveDemo": "Vedi Demo",
       "github": "Vedi su GitHub"
-    }
+    },
+    "featuresTitle": "Funzionalità",
+    "technologiesTitle": "Tecnologie"
+  },
+  "footer": {
+    "rights": "Tutti i diritti riservati.",
+    "animioPrivacy": "Privacy Policy di Animio"
   },
   "animio": {
     "privacy": {
       "title": "Privacy Policy – Animio",
       "lastUpdated": "Ultimo aggiornamento",
-      "lastUpdatedDate": "30 agosto 2025",
+      "lastUpdatedDate": "13 dicembre 2026",
       "index": "Indice",
       "sections": {
         "intro": "Introduzione",
@@ -84,15 +98,15 @@
       },
       "content": {
         "intro": "Animio rispetta la privacy degli utenti e si impegna a proteggere i dati personali e le informazioni relative agli animali domestici. Questa informativa descrive come vengono raccolti, utilizzati e protetti i dati durante l’utilizzo dell’app Animio.",
-        "data": "Animio può raccogliere: dati dei profili animali (nome, specie/razza, età, sesso, foto, note), dati relativi a visite veterinarie, geolocalizzazione se abilitata, dati tecnici del dispositivo, dati di contatto se forniti.",
-        "purpose": "I dati raccolti sono utilizzati per gestire i profili degli animali, mostrare veterinari vicini, inviare promemoria e notifiche, migliorare qualità e sicurezza dell’app e fornire supporto agli utenti.",
-        "legal": "Il trattamento dei dati si basa su: esecuzione del contratto, consenso per funzionalità opzionali, interesse legittimo per sicurezza e miglioramento, obblighi legali.",
-        "sharing": "I dati personali non vengono venduti a terzi. Condivisi solo con fornitori come Supabase e servizi mappe (Apple/Google Maps) o messaggistica necessari al funzionamento dell’app.",
-        "retention": "I dati vengono conservati per il tempo necessario a fornire i servizi e adempiere agli obblighi di legge. L’utente può richiedere la cancellazione in qualsiasi momento.",
+        "data": "Animio raccoglie: dati dell’account (email; nome e URL della foto profilo, ricevuti da Google o Facebook se accedi con questi servizi, oppure il nome inserito dall’utente); dati degli animali (nome, specie, razza, sesso, data di nascita, peso, numero di microchip e foto facoltativi); visite veterinarie (data, ora e tipo di visita); farmaci (nome, frequenza, data e ora di inizio, e facoltativamente dosaggio, data di fine del trattamento e note); note (titolo e testo) collegate agli animali; posizione, solo se abilitata e mentre l’app è aperta, che non viene salvata; dati sull’installazione (un identificativo casuale generato dall’app, che non è un identificativo hardware o pubblicitario e cambia se reinstalli l’app, piattaforma, versione del sistema operativo, marca e modello del dispositivo, versione, build e aggiornamento dell’app, lingua, date di primo e ultimo utilizzo); dati diagnostici (segnalazioni di crash ed errori e metriche di prestazione, con modello del dispositivo e versioni del sistema operativo e dell’app), che non includono di proposito i contenuti dell’account o degli animali. I dati sanitari riguardano gli animali, non le persone.",
+        "purpose": "I dati raccolti sono utilizzati per gestire l’account e i profili degli animali con visite, farmaci e note, mostrare veterinari vicini, programmare promemoria tramite notifiche locali sul dispositivo (non vengono usate notifiche push), contare gli utenti attivi e conoscere i dispositivi e le versioni dell’app in uso per assistenza, compatibilità e miglioramenti, individuare crash, errori e problemi di prestazioni, distribuire gli aggiornamenti dell’app e fornire supporto agli utenti. I dati non sono usati per pubblicità, profilazione o tracciamento tra app.",
+        "legal": "Il trattamento dei dati si basa su: esecuzione del contratto per l’account e le funzionalità dell’app, consenso per funzionalità opzionali come la posizione, interesse legittimo per i dati sull’installazione e i dati diagnostici (stabilità, sicurezza e miglioramento dell’app), obblighi legali.",
+        "sharing": "I dati personali non vengono venduti né usati per pubblicità. Sono condivisi solo con i fornitori necessari al funzionamento dell’app: Supabase (database, autenticazione e archiviazione dei file, su server nell’Unione Europea), Google (ricerca dei veterinari vicini tramite Google Places API, a cui vengono inviate le coordinate, accesso con Google e Google Maps su Android), Meta (accesso con Facebook), Apple (Apple Maps su iOS) ed Expo (650 Industries, Inc., USA) per gli aggiornamenti dell’app e i dati diagnostici; i server di Expo ricevono l’indirizzo IP e la versione dell’app quando viene scaricato un aggiornamento. Per i trasferimenti fuori dall’Unione Europea vengono adottate garanzie adeguate: Expo aderisce all’EU-U.S. Data Privacy Framework.",
+        "retention": "I dati dell’account e degli animali sono conservati finché l’account è attivo. I dati sull’installazione vengono cancellati automaticamente insieme all’account. I dati diagnostici sono conservati da Expo per un periodo limitato, attualmente pochi giorni. La posizione non viene conservata. L’utente può eliminare l’account e i dati associati in qualsiasi momento dalla pagina di eliminazione dell’account.",
         "security": "Le comunicazioni tra l’app e il server sono protette tramite HTTPS/TLS e sono adottate misure tecniche e organizzative per proteggere i dati.",
-        "rights": "L’utente ha diritto ad accedere, modificare, cancellare i dati, limitarne il trattamento, opporti, richiedere portabilità o revocare il consenso.",
+        "rights": "L’utente ha diritto ad accedere, modificare, cancellare i dati, limitarne il trattamento, opporsi, richiedere portabilità o revocare il consenso.",
         "minors": "L’app non è destinata a minori di 14 anni. Non vengono raccolti consapevolmente dati di minori. I genitori o tutori possono richiederne la rimozione.",
-        "thirdparties": "L’app può integrare servizi di terze parti che trattano i dati secondo le proprie policy.",
+        "thirdparties": "I fornitori indicati nella sezione Condivisione dei dati (Supabase, Google, Meta, Apple, Expo) trattano i dati anche secondo le proprie privacy policy. L’app non integra SDK pubblicitari né altri servizi di analisi.",
         "cookies": "L’app mobile non utilizza cookie. Il sito può usare cookie tecnici o analitici, gestibili dal browser.",
         "contact": "Titolare del trattamento: Pablo Munoz – Email: pablo.munoz05@hotmail.com – Sito web: https://www.pablo-munoz.com",
         "changes": "Questa Privacy Policy può essere aggiornata periodicamente. Le modifiche saranno pubblicate su questa pagina."
@@ -119,11 +133,13 @@
       "instructions": "Nella mail, indica il tuo username o indirizzo email registrato per facilitare l’eliminazione.",
       "dataDeleted": "I dati che verranno eliminati includono:",
       "dataItems": [
-        "Profilo animali (nome, specie, età, note)",
+        "Account (email, nome e foto profilo)",
+        "Profili degli animali (nome, specie, razza, sesso, data di nascita, peso, microchip, foto)",
         "Cronologia visite veterinarie",
-        "Email / login"
+        "Farmaci e note",
+        "Dati sull’installazione dell’app (identificativo casuale, dispositivo, versione dell’app)"
       ],
-      "processing": "I dati saranno eliminati entro 30 giorni dalla richiesta. Una volta ricevuta la tua email, il tuo account entrerà in fase di eliminazione.",
+      "processing": "I dati saranno eliminati entro 30 giorni dalla richiesta. Una volta ricevuta la tua email, il tuo account entrerà in fase di eliminazione. I dati diagnostici (segnalazioni di crash e prestazioni) sono conservati da Expo solo per pochi giorni e vengono poi cancellati automaticamente.",
       "contact": "Puoi contattarci allo stesso indirizzo per qualsiasi informazione sul trattamento dei tuoi dati.",
       "button": "Invia richiesta di eliminazione"
     }

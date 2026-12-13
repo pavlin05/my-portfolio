@@ -4,14 +4,18 @@
     "aboutMe": "Sobre mí",
     "skills": "Habilidades",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "language": "Cambiar idioma",
+    "toggleTheme": "Cambiar tema claro/oscuro",
+    "toggleMenu": "Abrir o cerrar el menú"
   },
   "home": {
     "title": "Hola, me llamo Pablo",
     "frontend": "Desarrollador Frontend ",
     "backend": "Desarrollador Backend ",
     "description": "¡Bienvenido a mi portfolio! Soy desarrollador Full Stack especializado en React, Node.js y React Native, con conocimientos también en Vue.js. Creo aplicaciones web y móviles modernas, intuitivas y de alto rendimiento, transformando ideas en experiencias digitales completas.",
-    "aboutMe": "Sobre mí"
+    "contactMe": "Contáctame",
+    "seeProjects": "Ver proyectos"
   },
   "aboutMe": {
     "title": "Sobre mí",
@@ -21,51 +25,61 @@
     "email": "Dirección de correo",
     "italy": "Italia",
     "dateOfBirth": "9 de noviembre de 1989",
-    "description": "Hola, me llamo Pablo Munoz. Soy desarrollador Frontend y Backend con experiencia en aplicaciones web basadas en HTML5, CSS3, ReactJS, ExpressJs, MongoDB y MySQL. Soy autodidacta y tengo muchas ganas de aprender nuevas tecnologías y ampliar mis horizontes."
+    "description": "Soy Pablo Munoz, desarrollador Full Stack. Trabajo sobre todo con React y TypeScript para la web y con React Native y Expo para apps móviles, y uso Node.js en el backend; también conozco Vue.js. Diseñé y publiqué Animio, una app para el cuidado de mascotas disponible en App Store y Google Play. Soy autodidacta y siempre tengo ganas de aprender nuevas tecnologías y ampliar mis horizontes."
   },
   "skills": {
-    "title": "Mis Habilidades"
+    "title": "Habilidades",
+    "categories": {
+      "frontend": "Frontend",
+      "mobile": "Móvil",
+      "backend": "Backend",
+      "tools": "Herramientas"
+    }
   },
   "contact": {
-    "title": "Contacto"
+    "title": "Contacto",
+    "description": "¿Tienes un proyecto, una oportunidad o simplemente una pregunta? Escríbeme."
   },
   "projects": {
     "title": "Proyectos",
     "animio": {
       "name": "Animio",
-      "description": "Animio es una aplicación móvil diseñada para simplificar la gestión de la salud de tus mascotas. Ya sea que tengas perros, gatos u otras mascotas, puedes organizar toda la información importante en un solo lugar. La aplicación te permite gestionar perfiles de mascotas con fotos y datos personalizados, registrar visitas médicas, vacunas y tratamientos, encontrar veterinarios y clínicas cercanas, y gestionar fácilmente configuraciones y preferencias.",
+      "description": "Animio es una app móvil para gestionar la salud de tus mascotas. Tengas perros, gatos u otras mascotas, reúnes toda la información importante en un solo lugar: perfiles con fotos, visitas veterinarias, medicamentos, notas y recordatorios, además de la búsqueda de veterinarios cerca de ti. Está disponible para iOS y Android.",
       "tagline": "Todo para tus mascotas",
       "features": {
-        "title": "Características",
         "profiles": "Gestionar perfiles de mascotas con fotos y datos personalizados",
-        "visits": "Registrar visitas médicas, vacunas y tratamientos",
-        "medicines": "Gestionar medicinas y notas personales",
+        "visits": "Registrar visitas veterinarias y vacunas",
+        "medicines": "Gestionar medicamentos, notas y recordatorios",
         "veterinarians": "Encontrar veterinarios y clínicas cercanas"
       },
-      "technologies": "Tecnologías",
-      "appStore": "Ver en App Store"
+      "appStore": "Descargar en App Store",
+      "googlePlay": "Disponible en Google Play"
     },
     "fakestore": {
       "name": "FakeStore Vue App",
       "description": "Aplicación de comercio electrónico moderna construida con Vue 3, TypeScript y Tailwind CSS. La aplicación utiliza la Fake Store API para mostrar productos, gestionar el carrito y proporcionar una experiencia de compra completa. Incluye funciones como búsqueda de productos, filtros por categoría, gestión del carrito y checkout.",
       "tagline": "Comercio electrónico moderno con Vue 3",
       "features": {
-        "title": "Características",
         "products": "Catálogo completo de productos con búsqueda y filtros",
         "cart": "Gestión del carrito con agregar/eliminar productos",
         "responsive": "Diseño responsive y mobile-friendly",
         "api": "Integración con Fake Store API"
       },
-      "technologies": "Tecnologías",
       "liveDemo": "Ver Demo",
       "github": "Ver en GitHub"
-    }
+    },
+    "featuresTitle": "Características",
+    "technologiesTitle": "Tecnologías"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "animioPrivacy": "Política de privacidad de Animio"
   },
   "animio": {
     "privacy": {
       "title": "Política de privacidad – Animio",
       "lastUpdated": "Última actualización",
-      "lastUpdatedDate": "30 de agosto de 2025",
+      "lastUpdatedDate": "13 de diciembre de 2026",
       "index": "Índice",
       "sections": {
         "intro": "Introducción",
@@ -84,15 +98,15 @@
       },
       "content": {
         "intro": "Animio respeta la privacidad de los usuarios y se compromete a proteger los datos personales y la información relacionada con las mascotas. Esta política describe cómo se recopilan, usan y protegen los datos al utilizar la aplicación Animio.",
-        "data": "Animio puede recopilar: datos de perfiles de mascotas (nombre, especie/raza, edad, sexo, fotos, notas), datos de visitas veterinarias, ubicación si se habilita, datos técnicos del dispositivo y datos de contacto si se proporcionan.",
-        "purpose": "Los datos recopilados se utilizan para gestionar los perfiles de mascotas, mostrar veterinarios cercanos, enviar recordatorios y notificaciones, mejorar la calidad y seguridad de la aplicación y proporcionar soporte a los usuarios.",
-        "legal": "El tratamiento de datos se basa en: ejecución del contrato, consentimiento para funciones opcionales, interés legítimo para seguridad y mejora, y obligaciones legales.",
-        "sharing": "Los datos personales no se venden. Se comparten solo con proveedores como Supabase, servicios de mapas (Apple/Google Maps) o servicios de mensajería necesarios para el funcionamiento de la app.",
-        "retention": "Los datos se conservan el tiempo necesario para prestar los servicios y cumplir con las obligaciones legales. Los usuarios pueden solicitar la eliminación de sus datos en cualquier momento.",
+        "data": "Animio recopila: datos de la cuenta (email; nombre y URL de la foto de perfil, recibidos de Google o Facebook si inicias sesión con ellos, o el nombre introducido por el usuario); datos de las mascotas (nombre, especie, raza, sexo, fecha de nacimiento, peso y, opcionalmente, número de microchip y foto); visitas veterinarias (fecha, hora y tipo de visita); medicamentos (nombre, frecuencia, fecha y hora de inicio y, opcionalmente, dosis, fecha de fin del tratamiento y notas); notas (título y texto) vinculadas a las mascotas; ubicación, solo si se habilita y mientras la app está abierta, que no se guarda; datos de instalación (un identificador aleatorio generado por la app, que no es un identificador de hardware ni publicitario y cambia si reinstalas la app, plataforma, versión del sistema operativo, marca y modelo del dispositivo, versión, build y actualización de la app, idioma, fechas de primer y último uso); datos de diagnóstico (informes de fallos y errores y métricas de rendimiento, con modelo del dispositivo y versiones del sistema operativo y de la app), que no incluyen intencionadamente contenidos de la cuenta ni de las mascotas. Los datos de salud se refieren a las mascotas, no a las personas.",
+        "purpose": "Los datos recopilados se utilizan para gestionar la cuenta y los perfiles de mascotas con visitas, medicamentos y notas, mostrar veterinarios cercanos, programar recordatorios mediante notificaciones locales en el dispositivo (no se usan notificaciones push), contar los usuarios activos y conocer los dispositivos y versiones de la app en uso para soporte, compatibilidad y mejoras, detectar fallos, errores y problemas de rendimiento, distribuir las actualizaciones de la app y proporcionar soporte a los usuarios. Los datos no se usan para publicidad, elaboración de perfiles ni seguimiento entre apps.",
+        "legal": "El tratamiento de datos se basa en: ejecución del contrato para la cuenta y las funciones de la app, consentimiento para funciones opcionales como la ubicación, interés legítimo para los datos de instalación y de diagnóstico (estabilidad, seguridad y mejora de la app), y obligaciones legales.",
+        "sharing": "Los datos personales no se venden ni se usan para publicidad. Se comparten solo con los proveedores necesarios para el funcionamiento de la app: Supabase (base de datos, autenticación y almacenamiento de archivos, en servidores de la Unión Europea), Google (búsqueda de veterinarios cercanos mediante Google Places API, que recibe las coordenadas, inicio de sesión con Google y Google Maps en Android), Meta (inicio de sesión con Facebook), Apple (Apple Maps en iOS) y Expo (650 Industries, Inc., EE. UU.) para las actualizaciones de la app y los datos de diagnóstico; los servidores de Expo reciben la dirección IP y la versión de la app cuando se descarga una actualización. Las transferencias fuera de la Unión Europea cuentan con garantías adecuadas: Expo participa en el EU-U.S. Data Privacy Framework.",
+        "retention": "Los datos de la cuenta y de las mascotas se conservan mientras la cuenta esté activa. Los datos de instalación se eliminan automáticamente junto con la cuenta. Los datos de diagnóstico los conserva Expo durante un periodo limitado, actualmente unos pocos días. La ubicación no se conserva. Los usuarios pueden eliminar su cuenta y los datos asociados en cualquier momento desde la página de eliminación de la cuenta.",
         "security": "Las comunicaciones entre la app y el servidor están protegidas mediante HTTPS/TLS, y se aplican medidas técnicas y organizativas para proteger los datos.",
         "rights": "Los usuarios tienen derecho a acceder, modificar, eliminar datos, limitar el tratamiento, oponerse, solicitar portabilidad o revocar el consentimiento.",
         "minors": "La app no está destinada a menores de 14 años. No se recopilan datos de menores de forma consciente. Los padres o tutores pueden solicitar su eliminación.",
-        "thirdparties": "La app puede integrar servicios de terceros que manejan los datos según sus propias políticas.",
+        "thirdparties": "Los proveedores indicados en la sección Compartición de datos (Supabase, Google, Meta, Apple, Expo) también tratan los datos según sus propias políticas de privacidad. La app no integra SDK publicitarios ni otros servicios de análisis.",
         "cookies": "La app móvil no utiliza cookies. El sitio web puede usar cookies técnicas o analíticas, gestionables desde el navegador.",
         "contact": "Responsable del tratamiento: Pablo Munoz – Email: pablo.munoz05@hotmail.com – Sitio web: https://www.pablo-munoz.com",
         "changes": "Esta Política de Privacidad puede actualizarse periódicamente. Los cambios se publicarán en esta página."
@@ -100,17 +114,17 @@
       "disclaimer": ""
     },
     "resetPassword": {
-      "title": "Reset Password – Animio",
-      "description": "Enter your new password for your Animio account.",
-      "newPassword": "New password",
-      "confirmPassword": "Confirm password",
-      "button": "Update password",
+      "title": "Restablecer contraseña – Animio",
+      "description": "Introduce la nueva contraseña de tu cuenta de Animio.",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "button": "Actualizar contraseña",
       "messages": {
         "success": "¡Contraseña actualizada correctamente! Ahora puedes iniciar sesión en la aplicación Animio.",
-        "mismatch": "Passwords do not match.",
-        "invalid": "Invalid or expired link. Please request a new reset.",
-        "short": "Password must be at least 6 characters long.",
-        "session": "Error creating session."
+        "mismatch": "Las contraseñas no coinciden.",
+        "invalid": "Enlace no válido o caducado. Solicita de nuevo el restablecimiento.",
+        "short": "La contraseña debe tener al menos 6 caracteres.",
+        "session": "Error al crear la sesión."
       }
     },
     "deleteAccount": {
@@ -119,11 +133,13 @@
       "instructions": "En el correo, incluye tu nombre de usuario o dirección de correo electrónico registrada para facilitar el proceso de eliminación.",
       "dataDeleted": "Los datos que se eliminarán incluyen:",
       "dataItems": [
-        "Perfiles de animales (nombre, especie, edad, notas)",
+        "Cuenta (correo electrónico, nombre y foto de perfil)",
+        "Perfiles de animales (nombre, especie, raza, sexo, fecha de nacimiento, peso, microchip, foto)",
         "Historial de visitas veterinarias",
-        "Correo electrónico / login"
+        "Medicamentos y notas",
+        "Datos de instalación de la app (identificador aleatorio, dispositivo, versión de la app)"
       ],
-      "processing": "Los datos se eliminarán dentro de los 30 días posteriores a la solicitud. Una vez recibamos tu correo, tu cuenta entrará en el proceso de eliminación.",
+      "processing": "Los datos se eliminarán dentro de los 30 días posteriores a la solicitud. Una vez recibamos tu correo, tu cuenta entrará en el proceso de eliminación. Los datos de diagnóstico (informes de fallos y rendimiento) los conserva Expo solo unos pocos días y después se eliminan automáticamente.",
       "contact": "Puedes contactarnos a la misma dirección para cualquier consulta sobre el tratamiento de tus datos.",
       "button": "Enviar Solicitud de Eliminación"
     }

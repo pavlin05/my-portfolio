@@ -37,7 +37,10 @@ export default defineConfig([
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       // Prettier
-      'prettier/prettier': ['error', { singleQuote: true, semi: false }],
+      'prettier/prettier': [
+        'error',
+        { singleQuote: true, semi: false, endOfLine: 'auto' },
+      ],
       // Imports
       'unused-imports/no-unused-imports': 'warn',
       // ESLint no-unused-vars
