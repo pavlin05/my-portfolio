@@ -69,14 +69,17 @@
       "github": "Ver en GitHub"
     },
     "featuresTitle": "Características",
-    "technologiesTitle": "Tecnologías"
+    "technologiesTitle": "Tecnologías",
+    "readMore": "Leer más",
+    "readLess": "Mostrar menos"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
     "animioPrivacy": "Política de privacidad de Animio"
   },
   "common": {
-    "backToSite": "Volver al sitio"
+    "backToSite": "Volver al sitio",
+    "backToTop": "Volver arriba"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -87,7 +90,7 @@
     "privacy": {
       "title": "Política de privacidad – Animio",
       "lastUpdated": "Última actualización",
-      "lastUpdatedDate": "13 de diciembre de 2026",
+      "lastUpdatedDate": "20 de diciembre de 2026",
       "index": "Índice",
       "sections": {
         "intro": "Introducción",
@@ -106,11 +109,62 @@
       },
       "content": {
         "intro": "Animio respeta la privacidad de los usuarios y se compromete a proteger los datos personales y la información relacionada con las mascotas. Esta política describe cómo se recopilan, usan y protegen los datos al utilizar la aplicación Animio.",
-        "data": "Animio recopila: datos de la cuenta (email; nombre y URL de la foto de perfil, recibidos de Google o Facebook si inicias sesión con ellos, o el nombre introducido por el usuario); datos de las mascotas (nombre, especie, raza, sexo, fecha de nacimiento, peso y, opcionalmente, número de microchip y foto); visitas veterinarias (fecha, hora y tipo de visita); medicamentos (nombre, frecuencia, fecha y hora de inicio y, opcionalmente, dosis, fecha de fin del tratamiento y notas); notas (título y texto) vinculadas a las mascotas; ubicación, solo si se habilita y mientras la app está abierta, que no se guarda; datos de instalación (un identificador aleatorio generado por la app, que no es un identificador de hardware ni publicitario y cambia si reinstalas la app, plataforma, versión del sistema operativo, marca y modelo del dispositivo, versión, build y actualización de la app, idioma, fechas de primer y último uso); datos de diagnóstico (informes de fallos y errores y métricas de rendimiento, con modelo del dispositivo y versiones del sistema operativo y de la app), que no incluyen intencionadamente contenidos de la cuenta ni de las mascotas. Los datos de salud se refieren a las mascotas, no a las personas.",
-        "purpose": "Los datos recopilados se utilizan para gestionar la cuenta y los perfiles de mascotas con visitas, medicamentos y notas, mostrar veterinarios cercanos, programar recordatorios mediante notificaciones locales en el dispositivo (no se usan notificaciones push), contar los usuarios activos y conocer los dispositivos y versiones de la app en uso para soporte, compatibilidad y mejoras, detectar fallos, errores y problemas de rendimiento, distribuir las actualizaciones de la app y proporcionar soporte a los usuarios. Los datos no se usan para publicidad, elaboración de perfiles ni seguimiento entre apps.",
-        "legal": "El tratamiento de datos se basa en: ejecución del contrato para la cuenta y las funciones de la app, consentimiento para funciones opcionales como la ubicación, interés legítimo para los datos de instalación y de diagnóstico (estabilidad, seguridad y mejora de la app), y obligaciones legales.",
-        "sharing": "Los datos personales no se venden ni se usan para publicidad. Se comparten solo con los proveedores necesarios para el funcionamiento de la app: Supabase (base de datos, autenticación y almacenamiento de archivos, en servidores de la Unión Europea), Google (búsqueda de veterinarios cercanos mediante Google Places API, que recibe las coordenadas, inicio de sesión con Google y Google Maps en Android), Meta (inicio de sesión con Facebook), Apple (Apple Maps en iOS) y Expo (650 Industries, Inc., EE. UU.) para las actualizaciones de la app y los datos de diagnóstico; los servidores de Expo reciben la dirección IP y la versión de la app cuando se descarga una actualización. Las transferencias fuera de la Unión Europea cuentan con garantías adecuadas: Expo participa en el EU-U.S. Data Privacy Framework.",
-        "retention": "Los datos de la cuenta y de las mascotas se conservan mientras la cuenta esté activa. Los datos de instalación se eliminan automáticamente junto con la cuenta. Los datos de diagnóstico los conserva Expo durante un periodo limitado, actualmente unos pocos días. La ubicación no se conserva. Los usuarios pueden eliminar su cuenta y los datos asociados en cualquier momento desde la página de eliminación de la cuenta.",
+        "data": {
+          "lead": "Animio recopila:",
+          "items": [
+            "Datos de la cuenta: email; nombre y URL de la foto de perfil, recibidos de Google o Facebook si inicias sesión con ellos, o el nombre introducido por el usuario.",
+            "Datos de las mascotas: nombre, especie, raza, sexo, fecha de nacimiento, peso y, opcionalmente, número de microchip y foto.",
+            "Visitas veterinarias: fecha, hora y tipo de visita.",
+            "Medicamentos: nombre, frecuencia, fecha y hora de inicio y, opcionalmente, dosis, fecha de fin del tratamiento y notas.",
+            "Notas: título y texto, vinculadas a las mascotas.",
+            "Ubicación: solo si se habilita y mientras la app está abierta; no se guarda.",
+            "Datos de instalación: un identificador aleatorio generado por la app, que no es un identificador de hardware ni publicitario y cambia si reinstalas la app; plataforma, versión del sistema operativo, marca y modelo del dispositivo; versión, build y actualización de la app; idioma; fechas de primer y último uso.",
+            "Datos de diagnóstico: informes de fallos y errores y métricas de rendimiento, con modelo del dispositivo y versiones del sistema operativo y de la app. No incluyen intencionadamente contenidos de la cuenta ni de las mascotas."
+          ],
+          "note": "Los datos de salud se refieren a las mascotas, no a las personas."
+        },
+        "purpose": {
+          "lead": "Los datos recopilados se utilizan para:",
+          "items": [
+            "gestionar la cuenta y los perfiles de mascotas con visitas, medicamentos y notas;",
+            "mostrar veterinarios cercanos;",
+            "programar recordatorios mediante notificaciones locales en el dispositivo (no se usan notificaciones push);",
+            "contar los usuarios activos y conocer los dispositivos y versiones de la app en uso, para soporte, compatibilidad y mejoras;",
+            "detectar fallos, errores y problemas de rendimiento;",
+            "distribuir las actualizaciones de la app;",
+            "proporcionar soporte a los usuarios."
+          ],
+          "note": "Los datos no se usan para publicidad, elaboración de perfiles ni seguimiento entre apps."
+        },
+        "legal": {
+          "lead": "El tratamiento de datos se basa en:",
+          "items": [
+            "ejecución del contrato, para la cuenta y las funciones de la app;",
+            "consentimiento, para funciones opcionales como la ubicación;",
+            "interés legítimo, para los datos de instalación y de diagnóstico (estabilidad, seguridad y mejora de la app);",
+            "obligaciones legales."
+          ]
+        },
+        "sharing": {
+          "lead": "Los datos personales no se venden ni se usan para publicidad. Se comparten solo con los proveedores necesarios para el funcionamiento de la app:",
+          "items": [
+            "Supabase: base de datos, autenticación y almacenamiento de archivos, en servidores de la Unión Europea.",
+            "Google: búsqueda de veterinarios cercanos mediante Google Places API, que recibe las coordenadas; inicio de sesión con Google; Google Maps en Android.",
+            "Meta: inicio de sesión con Facebook.",
+            "Apple: Apple Maps en iOS.",
+            "Expo (650 Industries, Inc., EE. UU.): actualizaciones de la app y datos de diagnóstico. Los servidores de Expo reciben la dirección IP y la versión de la app cuando se descarga una actualización."
+          ],
+          "note": "Las transferencias fuera de la Unión Europea cuentan con garantías adecuadas: Expo participa en el EU-U.S. Data Privacy Framework."
+        },
+        "retention": {
+          "items": [
+            "Los datos de la cuenta y de las mascotas se conservan mientras la cuenta esté activa.",
+            "Los datos de instalación se eliminan automáticamente junto con la cuenta.",
+            "Los datos de diagnóstico los conserva Expo durante un periodo limitado, actualmente unos pocos días.",
+            "La ubicación no se conserva."
+          ],
+          "note": "Los usuarios pueden eliminar su cuenta y los datos asociados en cualquier momento desde la página de eliminación de la cuenta."
+        },
         "security": "Las comunicaciones entre la app y el servidor están protegidas mediante HTTPS/TLS, y se aplican medidas técnicas y organizativas para proteger los datos.",
         "rights": "Los usuarios tienen derecho a acceder, modificar, eliminar datos, limitar el tratamiento, oponerse, solicitar portabilidad o revocar el consentimiento.",
         "minors": "La app no está destinada a menores de 14 años. No se recopilan datos de menores de forma consciente. Los padres o tutores pueden solicitar su eliminación.",
@@ -118,8 +172,7 @@
         "cookies": "La app móvil no utiliza cookies. El sitio web puede usar cookies técnicas o analíticas, gestionables desde el navegador.",
         "contact": "Responsable del tratamiento: Pablo Munoz – Email: pablo.munoz05@hotmail.com – Sitio web: https://www.pablo-munoz.com",
         "changes": "Esta Política de Privacidad puede actualizarse periódicamente. Los cambios se publicarán en esta página."
-      },
-      "disclaimer": ""
+      }
     },
     "resetPassword": {
       "title": "Restablecer contraseña – Animio",

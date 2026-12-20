@@ -3,6 +3,27 @@ import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
 import useQueryLang from '../../hooks/useQueryLang.ts'
 
+// A section's text is either a paragraph or, for the longer ones, a list
+// with an optional sentence before (lead) and after (note) it.
+type SectionContent = string | { lead?: string; items: string[]; note?: string }
+
+const SectionBody: React.FC<{ content: SectionContent }> = ({ content }) => {
+  if (typeof content === 'string') {
+    return <Typography className="leading-relaxed">{content}</Typography>
+  }
+  return (
+    <div className="flex flex-col gap-3 leading-relaxed">
+      {content.lead && <Typography>{content.lead}</Typography>}
+      <ul className="list-disc pl-6 flex flex-col gap-1.5 text-gray-800 dark:text-gray-300">
+        {content.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      {content.note && <Typography>{content.note}</Typography>}
+    </div>
+  )
+}
+
 const PrivacyPolicy: React.FC = () => {
   const { t } = useTranslation()
   useQueryLang()
@@ -66,16 +87,15 @@ const PrivacyPolicy: React.FC = () => {
           <Typography variant="h2" className="font-semibold mb-2">
             {t(`animio.privacy.sections.${sec}`)}
           </Typography>
-          <Typography variant="p" className="leading-relaxed">
-            {t(`animio.privacy.content.${sec}`)}
-          </Typography>
+          <SectionBody
+            content={
+              t(`animio.privacy.content.${sec}`, {
+                returnObjects: true,
+              }) as SectionContent
+            }
+          />
         </section>
       ))}
-
-      {/* Footer */}
-      <footer className="mt-12 p-4 text-sm border rounded-xl bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400">
-        <p>{t('animio.privacy.disclaimer')}</p>
-      </footer>
     </main>
   )
 }

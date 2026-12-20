@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconType } from 'react-icons'
 import {
@@ -11,7 +11,7 @@ import {
   SiTypescript,
   SiVuedotjs,
 } from 'react-icons/si'
-import { FiExternalLink } from 'react-icons/fi'
+import { FiChevronDown, FiExternalLink } from 'react-icons/fi'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
 import Typography from '../../components/Ui/Typography'
 import { site } from '../../config/site'
@@ -101,6 +101,8 @@ const projects: Project[] = [
 const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const { t } = useTranslation()
   const name = t(`projects.${project.id}.name`)
+  const [expanded, setExpanded] = useState(false)
+  const detailsId = useId()
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md">
@@ -117,7 +119,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
         />
       </div>
 
-      <div className="flex flex-col gap-5 p-6 flex-1">
+      <div className="flex flex-col gap-5 p-4 sm:p-6 flex-1">
         <div className="flex flex-col gap-2">
           <Typography
             variant="h3"
@@ -126,22 +128,44 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           >
             {name}
           </Typography>
-          <Typography className="leading-relaxed">
-            {t(`projects.${project.id}.description`)}
-          </Typography>
-        </div>
+          <div id={detailsId} className="flex flex-col gap-4">
+            {/* Collapsed: three lines of the description. Expanded: all of it
+                and the feature list. */}
+            <Typography
+              className={`leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}
+            >
+              {t(`projects.${project.id}.description`)}
+            </Typography>
 
-        <div className="flex flex-col gap-2">
-          <Typography variant="h4" bold className="text-lg">
-            {t('projects.featuresTitle')}
-          </Typography>
-          <ul className="list-disc list-inside flex flex-col gap-1 text-sm text-gray-800 dark:text-gray-400">
-            {project.features.map((feature) => (
-              <li key={feature}>
-                {t(`projects.${project.id}.features.${feature}`)}
-              </li>
-            ))}
-          </ul>
+            {expanded && (
+              <div className="flex flex-col gap-2">
+                <Typography variant="h4" bold className="text-lg">
+                  {t('projects.featuresTitle')}
+                </Typography>
+                <ul className="list-disc list-inside flex flex-col gap-1 text-sm text-gray-800 dark:text-gray-300">
+                  {project.features.map((feature) => (
+                    <li key={feature}>
+                      {t(`projects.${project.id}.features.${feature}`)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            className="self-start flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            {expanded ? t('projects.readLess') : t('projects.readMore')}
+            <FiChevronDown
+              className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+              aria-hidden
+            />
+          </button>
         </div>
 
         <div className="flex flex-col gap-2">

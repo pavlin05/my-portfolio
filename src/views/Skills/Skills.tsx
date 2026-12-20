@@ -109,7 +109,7 @@ const Skills: React.FC = () => {
         {groups.map((group) => (
           <div
             key={group.id}
-            className="flex flex-col gap-4 p-6 rounded-xl bg-gray-100 dark:bg-gray-800"
+            className="flex flex-col gap-4 p-4 sm:p-6 rounded-xl bg-gray-100 dark:bg-gray-800"
           >
             <Typography variant="h3" bold className="text-xl">
               {t(`skills.categories.${group.id}`)}

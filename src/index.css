@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Self-hosted fonts (imported in src/main.tsx): Inter for text,
+   Space Grotesk for headings (font-display). */
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+}
+
 /* Native smooth scrolling for the #section links in the navbar and in Home.
    scroll-padding keeps section titles below the 80px sticky header. */
 html {
@@ -25,5 +32,16 @@ html {
     }
     100% {
         opacity: 0;
+    }
+}
+/* Sections fade in the first time they scroll into view (see Section.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.reveal-hidden {
+        opacity: 0;
+        transform: translateY(1.5rem);
     }
 }

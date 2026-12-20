@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 bun run dev        # start dev server (Vite)
-bun run build      # production build to dist/
+bun run build      # production build to dist/, then prerender (see below)
 bun run preview    # preview production build
 bun run lint       # ESLint check
 bun run lint:fix   # ESLint with auto-fix
@@ -30,7 +30,16 @@ Two route groups in `src/App.tsx`:
 
 - `/` — single-page portfolio with all sections stacked vertically; navigation uses plain `#id` links with native smooth scrolling (`scroll-behavior` and `scroll-padding-top` in `src/index.css`); `hooks/useActiveSection.ts` highlights the current section in the navbar. Section IDs: (`home`, `aboutMe`, `skills`, `projects`, `contact`)
   - `src/views/Services` exists but is a placeholder (hardcoded text, no translations). It is commented out in `App.tsx` and not in the navbar.
-- `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
+- `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, language switch and theme toggle, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
+
+### Prerendering
+
+`bun run build` runs `vite build`, then `vite build --ssr src/entry-server.tsx --outDir dist-server`, then `scripts/prerender.ts` (Bun). It renders `/`, `/animio/privacy` and `/animio/delete-account` with React's `prerender` (Italian) into `dist/index.html` and `dist/animio/*/index.html`, sets each page's `<title>`, canonical and `og:url`, and deletes `dist-server`.
+
+- The browser still starts with `createRoot` in `src/main.tsx`, which replaces the prerendered HTML: no hydration, so language and theme are chosen on the client.
+- Code that runs during render must not touch `window`, `document` or `localStorage` (see the guards in `useTheme.ts` and `i18n.ts`); effects are fine.
+- `dist/index.html` is also the SPA fallback for every other path. An inline script hides the prerendered home when the path is not `/`, so no wrong page flashes.
+- `App.tsx` exports `AppRoutes` (routes without a router) for `entry-server.tsx`; `App` wraps it in `BrowserRouter`.
 
 ### Animio legal pages
 
@@ -47,10 +56,13 @@ src/
   views/           # page-level components, one folder per section
   components/
     Navbar/        # sticky nav with dark mode toggle, language switcher, mobile/tablet drawer (below lg)
+    LanguageSwitcher/ ThemeToggle/ # used by Navbar and SimpleLayout
+    BackToTop/     # round "back to top" button on the portfolio page
+    Logo/          # the "P" mark next to the name
     Footer/        # footer with copyright, Animio privacy link, GitHub and LinkedIn
     SimpleLayout/  # layout for standalone pages (Animio, 404)
     Ui/Typography/ # variant-based Typography component (tailwind-variants)
-    Section/       # Section + SectionSeparator layout primitives
+    Section/       # Section (fades in on first scroll into view) + SectionSeparator (short bar under titles)
   config/
     site.ts        # name, email, social and store links: the only place to change them
   hooks/
@@ -69,7 +81,8 @@ public/
 ### Styling conventions
 
 - Tailwind CSS v4 (via `@tailwindcss/vite` plugin — no `tailwind.config.js`)
-- `tailwind-variants` (`tv()`) for component variants; `tailwind-merge` (`twMerge`) for ad-hoc class overriding
+- `tailwind-variants` (`tv()`) for component variants and its `twMerge` (`import { twMerge } from 'tailwind-variants'`) for ad-hoc class overriding
+- Fonts: Inter (body, `font-sans`) and Space Grotesk (headings, `font-display`), self-hosted via `@fontsource-variable/*` imported in `src/main.tsx` and set in `@theme` in `src/index.css`
 - Dark mode uses the `class` strategy — controlled entirely by `useTheme`
 - Path alias `@` → `./src` (configured in `vite.config.mts`)
 

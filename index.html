@@ -31,6 +31,24 @@
     <meta property="og:locale:alternate" content="es_ES"/>
     <meta name="twitter:card" content="summary"/>
 
+    <!-- Structured data for search engines (schema.org Person).
+         Keep in step with src/config/site.ts. -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Pablo Munoz",
+          "jobTitle": "Full Stack Developer",
+          "url": "https://www.pablo-munoz.com/",
+          "image": "https://www.pablo-munoz.com/images/og-image.jpg",
+          "knowsAbout": ["React", "TypeScript", "React Native", "Expo", "Node.js"],
+          "sameAs": [
+            "https://github.com/pavlin05",
+            "https://www.linkedin.com/in/pablo-munoz-001975144/"
+          ]
+        }
+    </script>
+
     <!-- Apply the theme before the page paints, so it never flashes light first.
          Same rule as src/hooks/useTheme.ts: saved choice, else system setting. -->
     <script>

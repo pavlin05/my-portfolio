@@ -30,14 +30,12 @@ describe('translations', () => {
   )
 
   it.each(Object.keys(languages) as (keyof typeof languages)[])(
-    '%s has no empty texts (except the privacy disclaimer)',
+    // i18next shows an empty text as a missing key, so none may be empty.
+    '%s has no empty texts',
     (lang) => {
       const empty = keyPaths(languages[lang]).filter((path) => {
         const value = valueAt(languages[lang], path)
-        return (
-          path !== 'animio.privacy.disclaimer' &&
-          (value === '' || (Array.isArray(value) && value.length === 0))
-        )
+        return value === '' || (Array.isArray(value) && value.length === 0)
       })
       expect(empty).toEqual([])
     },

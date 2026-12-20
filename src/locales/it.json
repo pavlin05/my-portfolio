@@ -69,14 +69,17 @@
       "github": "Vedi su GitHub"
     },
     "featuresTitle": "Funzionalità",
-    "technologiesTitle": "Tecnologie"
+    "technologiesTitle": "Tecnologie",
+    "readMore": "Leggi di più",
+    "readLess": "Mostra meno"
   },
   "footer": {
     "rights": "Tutti i diritti riservati.",
     "animioPrivacy": "Privacy Policy di Animio"
   },
   "common": {
-    "backToSite": "Torna al sito"
+    "backToSite": "Torna al sito",
+    "backToTop": "Torna su"
   },
   "notFound": {
     "title": "Pagina non trovata",
@@ -87,7 +90,7 @@
     "privacy": {
       "title": "Privacy Policy – Animio",
       "lastUpdated": "Ultimo aggiornamento",
-      "lastUpdatedDate": "13 dicembre 2026",
+      "lastUpdatedDate": "20 dicembre 2026",
       "index": "Indice",
       "sections": {
         "intro": "Introduzione",
@@ -106,11 +109,62 @@
       },
       "content": {
         "intro": "Animio rispetta la privacy degli utenti e si impegna a proteggere i dati personali e le informazioni relative agli animali domestici. Questa informativa descrive come vengono raccolti, utilizzati e protetti i dati durante l’utilizzo dell’app Animio.",
-        "data": "Animio raccoglie: dati dell’account (email; nome e URL della foto profilo, ricevuti da Google o Facebook se accedi con questi servizi, oppure il nome inserito dall’utente); dati degli animali (nome, specie, razza, sesso, data di nascita, peso, numero di microchip e foto facoltativi); visite veterinarie (data, ora e tipo di visita); farmaci (nome, frequenza, data e ora di inizio, e facoltativamente dosaggio, data di fine del trattamento e note); note (titolo e testo) collegate agli animali; posizione, solo se abilitata e mentre l’app è aperta, che non viene salvata; dati sull’installazione (un identificativo casuale generato dall’app, che non è un identificativo hardware o pubblicitario e cambia se reinstalli l’app, piattaforma, versione del sistema operativo, marca e modello del dispositivo, versione, build e aggiornamento dell’app, lingua, date di primo e ultimo utilizzo); dati diagnostici (segnalazioni di crash ed errori e metriche di prestazione, con modello del dispositivo e versioni del sistema operativo e dell’app), che non includono di proposito i contenuti dell’account o degli animali. I dati sanitari riguardano gli animali, non le persone.",
-        "purpose": "I dati raccolti sono utilizzati per gestire l’account e i profili degli animali con visite, farmaci e note, mostrare veterinari vicini, programmare promemoria tramite notifiche locali sul dispositivo (non vengono usate notifiche push), contare gli utenti attivi e conoscere i dispositivi e le versioni dell’app in uso per assistenza, compatibilità e miglioramenti, individuare crash, errori e problemi di prestazioni, distribuire gli aggiornamenti dell’app e fornire supporto agli utenti. I dati non sono usati per pubblicità, profilazione o tracciamento tra app.",
-        "legal": "Il trattamento dei dati si basa su: esecuzione del contratto per l’account e le funzionalità dell’app, consenso per funzionalità opzionali come la posizione, interesse legittimo per i dati sull’installazione e i dati diagnostici (stabilità, sicurezza e miglioramento dell’app), obblighi legali.",
-        "sharing": "I dati personali non vengono venduti né usati per pubblicità. Sono condivisi solo con i fornitori necessari al funzionamento dell’app: Supabase (database, autenticazione e archiviazione dei file, su server nell’Unione Europea), Google (ricerca dei veterinari vicini tramite Google Places API, a cui vengono inviate le coordinate, accesso con Google e Google Maps su Android), Meta (accesso con Facebook), Apple (Apple Maps su iOS) ed Expo (650 Industries, Inc., USA) per gli aggiornamenti dell’app e i dati diagnostici; i server di Expo ricevono l’indirizzo IP e la versione dell’app quando viene scaricato un aggiornamento. Per i trasferimenti fuori dall’Unione Europea vengono adottate garanzie adeguate: Expo aderisce all’EU-U.S. Data Privacy Framework.",
-        "retention": "I dati dell’account e degli animali sono conservati finché l’account è attivo. I dati sull’installazione vengono cancellati automaticamente insieme all’account. I dati diagnostici sono conservati da Expo per un periodo limitato, attualmente pochi giorni. La posizione non viene conservata. L’utente può eliminare l’account e i dati associati in qualsiasi momento dalla pagina di eliminazione dell’account.",
+        "data": {
+          "lead": "Animio raccoglie:",
+          "items": [
+            "Dati dell’account: email; nome e URL della foto profilo, ricevuti da Google o Facebook se accedi con questi servizi, oppure il nome inserito dall’utente.",
+            "Dati degli animali: nome, specie, razza, sesso, data di nascita, peso, numero di microchip e foto facoltativi.",
+            "Visite veterinarie: data, ora e tipo di visita.",
+            "Farmaci: nome, frequenza, data e ora di inizio, e facoltativamente dosaggio, data di fine del trattamento e note.",
+            "Note: titolo e testo, collegate agli animali.",
+            "Posizione: solo se abilitata e mentre l’app è aperta; non viene salvata.",
+            "Dati sull’installazione: un identificativo casuale generato dall’app, che non è un identificativo hardware o pubblicitario e cambia se reinstalli l’app; piattaforma, versione del sistema operativo, marca e modello del dispositivo; versione, build e aggiornamento dell’app; lingua; date di primo e ultimo utilizzo.",
+            "Dati diagnostici: segnalazioni di crash ed errori e metriche di prestazione, con modello del dispositivo e versioni del sistema operativo e dell’app. Non includono di proposito i contenuti dell’account o degli animali."
+          ],
+          "note": "I dati sanitari riguardano gli animali, non le persone."
+        },
+        "purpose": {
+          "lead": "I dati raccolti sono utilizzati per:",
+          "items": [
+            "gestire l’account e i profili degli animali con visite, farmaci e note;",
+            "mostrare veterinari vicini;",
+            "programmare promemoria tramite notifiche locali sul dispositivo (non vengono usate notifiche push);",
+            "contare gli utenti attivi e conoscere i dispositivi e le versioni dell’app in uso, per assistenza, compatibilità e miglioramenti;",
+            "individuare crash, errori e problemi di prestazioni;",
+            "distribuire gli aggiornamenti dell’app;",
+            "fornire supporto agli utenti."
+          ],
+          "note": "I dati non sono usati per pubblicità, profilazione o tracciamento tra app."
+        },
+        "legal": {
+          "lead": "Il trattamento dei dati si basa su:",
+          "items": [
+            "esecuzione del contratto, per l’account e le funzionalità dell’app;",
+            "consenso, per funzionalità opzionali come la posizione;",
+            "interesse legittimo, per i dati sull’installazione e i dati diagnostici (stabilità, sicurezza e miglioramento dell’app);",
+            "obblighi legali."
+          ]
+        },
+        "sharing": {
+          "lead": "I dati personali non vengono venduti né usati per pubblicità. Sono condivisi solo con i fornitori necessari al funzionamento dell’app:",
+          "items": [
+            "Supabase: database, autenticazione e archiviazione dei file, su server nell’Unione Europea.",
+            "Google: ricerca dei veterinari vicini tramite Google Places API, a cui vengono inviate le coordinate; accesso con Google; Google Maps su Android.",
+            "Meta: accesso con Facebook.",
+            "Apple: Apple Maps su iOS.",
+            "Expo (650 Industries, Inc., USA): aggiornamenti dell’app e dati diagnostici. I server di Expo ricevono l’indirizzo IP e la versione dell’app quando viene scaricato un aggiornamento."
+          ],
+          "note": "Per i trasferimenti fuori dall’Unione Europea vengono adottate garanzie adeguate: Expo aderisce all’EU-U.S. Data Privacy Framework."
+        },
+        "retention": {
+          "items": [
+            "I dati dell’account e degli animali sono conservati finché l’account è attivo.",
+            "I dati sull’installazione vengono cancellati automaticamente insieme all’account.",
+            "I dati diagnostici sono conservati da Expo per un periodo limitato, attualmente pochi giorni.",
+            "La posizione non viene conservata."
+          ],
+          "note": "L’utente può eliminare l’account e i dati associati in qualsiasi momento dalla pagina di eliminazione dell’account."
+        },
         "security": "Le comunicazioni tra l’app e il server sono protette tramite HTTPS/TLS e sono adottate misure tecniche e organizzative per proteggere i dati.",
         "rights": "L’utente ha diritto ad accedere, modificare, cancellare i dati, limitarne il trattamento, opporsi, richiedere portabilità o revocare il consenso.",
         "minors": "L’app non è destinata a minori di 14 anni. Non vengono raccolti consapevolmente dati di minori. I genitori o tutori possono richiederne la rimozione.",
@@ -118,8 +172,7 @@
         "cookies": "L’app mobile non utilizza cookie. Il sito può usare cookie tecnici o analitici, gestibili dal browser.",
         "contact": "Titolare del trattamento: Pablo Munoz – Email: pablo.munoz05@hotmail.com – Sito web: https://www.pablo-munoz.com",
         "changes": "Questa Privacy Policy può essere aggiornata periodicamente. Le modifiche saranno pubblicate su questa pagina."
-      },
-      "disclaimer": ""
+      }
     },
     "resetPassword": {
       "title": "Reset Password – Animio",
