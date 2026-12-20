@@ -1,0 +1,31 @@
+# Dependabot opens pull requests to update dependencies; the CI workflow
+# checks each one (lint, typecheck, tests, build) before you merge it.
+version: 2
+updates:
+  - package-ecosystem: 'bun'
+    directory: '/'
+    target-branch: 'development'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'chore(deps)'
+    groups:
+      # All minor and patch updates together in one weekly pull request.
+      # Major updates (possible breaking changes) still get their own PR.
+      minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    target-branch: 'development'
+    schedule:
+      interval: 'monthly'
+    commit-message:
+      prefix: 'chore(ci)'

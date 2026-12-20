@@ -1,3 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /animio/reset-password
+
+Sitemap: https://www.pablo-munoz.com/sitemap.xml

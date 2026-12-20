@@ -53,6 +53,8 @@ const ResetPassword: React.FC = () => {
 
   return (
     <main className="max-w-md mx-auto px-6 py-12">
+      <title>{t('animio.resetPassword.title')}</title>
+      <meta name="robots" content="noindex" />
       <Typography variant="h1" className="font-bold mb-4">
         {t('animio.resetPassword.title')}
       </Typography>

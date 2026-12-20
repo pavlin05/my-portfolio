@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
-import reportWebVitals from './reportWebVitals'
 import './i18n'
 import './index.css'
 
@@ -10,10 +9,8 @@ const root = createRoot(container)
 
 root.render(
   <React.StrictMode>
-    <Suspense fallback="loading">
+    <Suspense fallback={null}>
       <App />
     </Suspense>
   </React.StrictMode>,
 )
-
-reportWebVitals()

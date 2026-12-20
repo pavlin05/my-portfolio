@@ -1,59 +1,67 @@
 import React from 'react'
-import { SiFacebook, SiInstagram, SiMinutemailer } from 'react-icons/si'
+import {
+  SiFacebook,
+  SiGithub,
+  SiInstagram,
+  SiMinutemailer,
+} from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa'
 import { IconType } from 'react-icons'
 import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
+import { site } from '../../config/site'
 
 type ContactItem = {
   label: string
   url: string
   icon: IconType
-  color: string
+  className: string // brand colour
 }
 
 const contacts: ContactItem[] = [
   {
+    label: 'E-mail',
+    url: `mailto:${site.email}`,
+    icon: SiMinutemailer,
+    className: 'text-[#EA4335]',
+  },
+  {
     label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/pablo-munoz-001975144/',
+    url: site.social.linkedin,
     icon: FaLinkedin,
-    color: '#0A66C2',
+    className: 'text-[#0A66C2]',
+  },
+  {
+    label: 'GitHub',
+    url: site.social.github,
+    icon: SiGithub,
+    className: 'text-[#181717] dark:text-white',
   },
   {
     label: 'Instagram',
-    url: 'https://www.instagram.com/pablo.munoz_dev/',
+    url: site.social.instagram,
     icon: SiInstagram,
-    color: '#E1306C',
+    className: 'text-[#E1306C]',
   },
   {
     label: 'Facebook',
-    url: 'https://www.facebook.com/pablo.munoz.89',
+    url: site.social.facebook,
     icon: SiFacebook,
-    color: '#1877F2',
-  },
-  {
-    label: 'E-mail',
-    url: 'mailto:pablo.munoz05@hotmail.com',
-    icon: SiMinutemailer,
-    color: '#EA4335',
+    className: 'text-[#1877F2]',
   },
 ]
 
-type ContactCardProps = {
-  contact: ContactItem
-}
-
-const ContactCard: React.FC<ContactCardProps> = ({ contact }) => {
+const ContactCard: React.FC<{ contact: ContactItem }> = ({ contact }) => {
   const Icon = contact.icon
+  const isMail = contact.url.startsWith('mailto:')
   return (
     <a
       href={contact.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex flex-col items-center justify-center gap-2 w-full h-48 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-transform duration-300 hover:scale-105"
+      {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}
+      className="flex flex-col items-center justify-center gap-2 w-full h-36 md:h-40 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-transform duration-300 hover:scale-105"
     >
-      <Icon className="w-16 h-16" style={{ color: contact.color }} />
+      <Icon className={`w-12 h-12 ${contact.className}`} aria-hidden />
       <span className="font-bold">{contact.label}</span>
     </a>
   )
@@ -69,8 +77,9 @@ const Contact: React.FC = () => {
           {t('contact.title')}
         </Typography>
         <SectionSeparator />
+        <Typography className="mt-6">{t('contact.description')}</Typography>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 place-items-center">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
         {contacts.map((contact) => (
           <ContactCard key={contact.label} contact={contact} />
         ))}

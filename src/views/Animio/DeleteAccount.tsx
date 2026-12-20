@@ -2,13 +2,15 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
 import useQueryLang from '../../hooks/useQueryLang.ts'
+import { site } from '../../config/site'
 
 const DeleteAccount: React.FC = () => {
   const { t } = useTranslation()
   useQueryLang()
 
   return (
-    <main className="max-w-3xl mx-auto px-6 py-12 ">
+    <main className="max-w-3xl mx-auto px-6 py-12">
+      <title>{t('animio.deleteAccount.title')}</title>
       <Typography variant="h1" className="text-2xl font-bold mb-6">
         {t('animio.deleteAccount.title')}
       </Typography>
@@ -45,7 +47,7 @@ const DeleteAccount: React.FC = () => {
       </Typography>
 
       <a
-        href="mailto:pablo.munoz05@hotmail.com?subject=Elimina%20account%20Animio"
+        href={`mailto:${site.email}?subject=Elimina%20account%20Animio`}
         className="inline-block bg-red-600 text-white font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity duration-200"
       >
         {t('animio.deleteAccount.button')}

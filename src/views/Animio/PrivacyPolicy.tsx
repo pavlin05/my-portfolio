@@ -27,6 +27,7 @@ const PrivacyPolicy: React.FC = () => {
 
   return (
     <main className="max-w-3xl mx-auto px-6 py-12">
+      <title>{t('animio.privacy.title')}</title>
       {/* Header */}
       <header className="mb-8">
         <Typography variant="h1" bold>

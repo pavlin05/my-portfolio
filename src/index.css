@@ -1,14 +1,20 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
-@theme {
-    --color-amigos-500: oklch(0.72 0.11 178);
-}*/
+/* Native smooth scrolling for the #section links in the navbar and in Home.
+   scroll-padding keeps section titles below the 80px sticky header. */
+html {
+    scroll-padding-top: 5rem;
+}
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
 
-/* Animazione del cursore iTyped */
-.ityped-cursor {
+/* Animazione del cursore della scritta animata in Home */
+.typewriter-cursor {
     opacity: 1;
     animation: blink 0.3s infinite alternate;
 }

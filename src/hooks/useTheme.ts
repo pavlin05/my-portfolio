@@ -1,18 +1,30 @@
 import { useState, useEffect } from 'react'
 
+type Theme = 'light' | 'dark'
+
+// The saved choice wins; otherwise follow the system setting.
+// index.html applies the same rule before React loads, so the page
+// never flashes the wrong theme.
+const getInitialTheme = (): Theme => {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light'
+}
+
 export function useTheme() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(
-    (localStorage.getItem('theme') as 'light' | 'dark') || 'light',
-  )
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') root.classList.add('dark')
-    else root.classList.remove('dark')
-    localStorage.setItem('theme', theme)
+    document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
-  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light')
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    localStorage.setItem('theme', next)
+    setTheme(next)
+  }
 
   return { theme, toggleTheme }
 }
