@@ -6,8 +6,10 @@
     "projects": "Projects",
     "contact": "Contact",
     "language": "Change language",
-    "toggleTheme": "Toggle light/dark theme",
-    "toggleMenu": "Open or close the menu"
+    "toggleMenu": "Open or close the menu",
+    "themeSystem": "Theme: system. Switch to light",
+    "themeLight": "Theme: light. Switch to dark",
+    "themeDark": "Theme: dark. Switch to system"
   },
   "home": {
     "title": "Hi, my name is Pablo",
@@ -79,7 +81,8 @@
   },
   "common": {
     "backToSite": "Back to the site",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "skipToContent": "Skip to content"
   },
   "notFound": {
     "title": "Page not found",

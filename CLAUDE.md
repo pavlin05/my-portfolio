@@ -58,6 +58,7 @@ src/
     Navbar/        # sticky nav with dark mode toggle, language switcher, mobile/tablet drawer (below lg)
     LanguageSwitcher/ ThemeToggle/ # used by Navbar and SimpleLayout
     BackToTop/     # round "back to top" button on the portfolio page
+    SkipLink/      # "skip to content" link for keyboard users (targets #main-content)
     Logo/          # the "P" mark next to the name
     Footer/        # footer with copyright, Animio privacy link, GitHub and LinkedIn
     SimpleLayout/  # layout for standalone pages (Animio, 404)
@@ -66,7 +67,7 @@ src/
   config/
     site.ts        # name, email, social and store links: the only place to change them
   hooks/
-    useTheme.ts    # dark/light toggle: saved choice, else system setting; index.html applies it before paint
+    useTheme.ts    # theme preference system/light/dark (only light/dark are saved); index.html applies it before paint
     useTypewriter.ts # typing animation used in Home
     useQueryLang.ts # syncs i18next language from ?lang= query param
   lib/

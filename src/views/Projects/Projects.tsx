@@ -105,7 +105,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const detailsId = useId()
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md transition-[transform,box-shadow,border-color] duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl motion-safe:hover:-translate-y-1">
       <div className="aspect-video bg-gray-100 dark:bg-gray-900">
         <img
           src={project.image}

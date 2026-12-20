@@ -23,8 +23,10 @@ const Home: React.FC = () => {
   return (
     <section
       id="home"
-      className="grid place-items-center gap-8 px-4 pt-10 pb-12 sm:px-8 md:min-h-[calc(100vh-80px)] md:gap-10 md:p-8 md:grid-cols-2"
+      className="relative isolate grid place-items-center gap-8 px-4 pt-10 pb-12 sm:px-8 md:min-h-[calc(100vh-80px)] md:gap-10 md:p-8 md:grid-cols-2"
     >
+      {/* Decorative background: dot grid and a soft blue glow (index.css). */}
+      <div aria-hidden className="hero-backdrop absolute inset-0 -z-10" />
       <div className="flex flex-col gap-4 order-2 md:order-1">
         <Typography
           variant="h1"
@@ -80,9 +82,12 @@ const Home: React.FC = () => {
       </div>
 
       <div className="flex justify-center order-1 md:order-2">
-        <div className="w-48 h-48 sm:w-[350px] sm:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full border-8 sm:border-[1rem] border-blue-600 dark:border-blue-400 overflow-hidden">
+        <div className="w-48 h-48 sm:w-[350px] sm:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full border-4 sm:border-[6px] border-blue-600 dark:border-blue-400 overflow-hidden shadow-2xl shadow-blue-600/25 dark:shadow-blue-400/20">
           <img
             src="/images/image01.webp"
+            // 400px wide on phones (192px circle), 800px on larger screens.
+            srcSet="/images/image01-400.webp 400w, /images/image01.webp 800w"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 350px, 192px"
             alt={site.name}
             width={800}
             height={1066}

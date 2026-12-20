@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 import SimpleLayout from './components/SimpleLayout/SimpleLayout'
 import NotFound from './views/NotFound/NotFound'
 import BackToTop from './components/BackToTop/BackToTop'
+import SkipLink from './components/SkipLink/SkipLink'
 
 // The Animio pages (and Supabase, used by ResetPassword) are loaded only
 // when one of them is opened, so portfolio visitors never download them.
@@ -27,8 +28,13 @@ export const AppRoutes: React.FC = () => {
           path="/"
           element={
             <>
+              <SkipLink />
               <NavBar />
-              <main className="max-w-screen-lg mx-auto">
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="max-w-screen-lg mx-auto outline-none"
+              >
                 <Home />
                 <AboutMe />
                 <Skills />

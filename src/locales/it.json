@@ -6,8 +6,10 @@
     "projects": "Progetti",
     "contact": "Contatti",
     "language": "Cambia lingua",
-    "toggleTheme": "Cambia tema chiaro/scuro",
-    "toggleMenu": "Apri o chiudi il menu"
+    "toggleMenu": "Apri o chiudi il menu",
+    "themeSystem": "Tema: come il sistema. Passa a chiaro",
+    "themeLight": "Tema: chiaro. Passa a scuro",
+    "themeDark": "Tema: scuro. Passa a come il sistema"
   },
   "home": {
     "title": "Ciao, mi chiamo Pablo",
@@ -79,7 +81,8 @@
   },
   "common": {
     "backToSite": "Torna al sito",
-    "backToTop": "Torna su"
+    "backToTop": "Torna su",
+    "skipToContent": "Salta al contenuto"
   },
   "notFound": {
     "title": "Pagina non trovata",

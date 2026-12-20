@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import Typography from '../Ui/Typography'
 import Logo from '../Logo/Logo'
@@ -14,8 +14,24 @@ const NavBar: React.FC = () => {
   const { t } = useTranslation()
   const activeSection = useActiveSection(navItems)
 
+  // At the top of the page the bar blends into the hero; once the page
+  // scrolls it gets a solid background and a soft shadow.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 h-20 shadow-xl bg-gray-200 dark:bg-gray-800 transition-colors duration-300 z-50">
+    <header
+      className={`sticky top-0 h-20 z-50 backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 border-b ${
+        scrolled || menuOpen
+          ? 'bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-800 shadow-md'
+          : 'bg-white/60 dark:bg-gray-900/60 border-transparent'
+      }`}
+    >
       <nav className="h-[inherit] max-w-screen-lg flex items-center justify-between mx-auto p-4 md:p-6">
         {/* Logo */}
         <a href="/" className="flex items-center space-x-2 rtl:space-x-reverse">

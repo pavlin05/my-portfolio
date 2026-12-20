@@ -1,32 +1,45 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
-type Theme = 'light' | 'dark'
+// 'system' follows the operating system setting (nothing saved);
+// 'light' and 'dark' are saved in localStorage. index.html applies the
+// same rule before React loads, so the page never flashes the wrong theme.
+export type ThemePreference = 'system' | 'light' | 'dark'
 
-// The saved choice wins; otherwise follow the system setting.
-// index.html applies the same rule before React loads, so the page
-// never flashes the wrong theme. At build time (prerender) there is no
-// browser: render the light icon, the client corrects it on load.
-const getInitialTheme = (): Theme => {
-  if (typeof window === 'undefined') return 'light'
-  const saved = localStorage.getItem('theme')
-  if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
+const STORAGE_KEY = 'theme'
+const order: ThemePreference[] = ['system', 'light', 'dark']
+
+const getInitialPreference = (): ThemePreference => {
+  // At build time (prerender) there is no browser.
+  if (typeof window === 'undefined') return 'system'
+  const saved = localStorage.getItem(STORAGE_KEY)
+  return saved === 'light' || saved === 'dark' ? saved : 'system'
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [preference, setPreference] =
+    useState<ThemePreference>(getInitialPreference)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-  }, [theme])
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const dark =
+        preference === 'dark' || (preference === 'system' && media.matches)
+      document.documentElement.classList.toggle('dark', dark)
+    }
+    apply()
+    if (preference !== 'system') return
+    // Follow the system while it changes (for example at sunset).
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [preference])
 
-  const toggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light'
-    localStorage.setItem('theme', next)
-    setTheme(next)
+  // system -> light -> dark -> system
+  const cycleTheme = () => {
+    const next = order[(order.indexOf(preference) + 1) % order.length]
+    if (next === 'system') localStorage.removeItem(STORAGE_KEY)
+    else localStorage.setItem(STORAGE_KEY, next)
+    setPreference(next)
   }
 
-  return { theme, toggleTheme }
+  return { preference, cycleTheme }
 }
