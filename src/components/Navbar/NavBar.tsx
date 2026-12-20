@@ -1,59 +1,46 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FaBars, FaMagento, FaTimes } from 'react-icons/fa'
+import React, { useEffect, useState } from 'react'
+import { FaBars, FaTimes } from 'react-icons/fa'
 import Typography from '../Ui/Typography'
-import { useTheme } from '../../hooks/useTheme.ts'
-import { FiMoon, FiSun } from 'react-icons/fi'
+import Logo from '../Logo/Logo'
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
+import ThemeToggle from '../ThemeToggle/ThemeToggle'
 import { useTranslation } from 'react-i18next'
 import useActiveSection from '../../hooks/useActiveSection'
+import { homePath } from '../../lib/lang'
 
 const navItems = ['home', 'aboutMe', 'skills', 'projects', 'contact'] as const
 
-const languages = [
-  { code: 'it', label: 'IT', flag: '🇮🇹' },
-  { code: 'en', label: 'EN', flag: '🇬🇧' },
-  { code: 'es', label: 'ES', flag: '🇪🇸' },
-]
-
 const NavBar: React.FC = () => {
-  const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [langOpen, setLangOpen] = useState(false)
-  const langRef = useRef<HTMLDivElement>(null)
   const { t, i18n } = useTranslation()
   const activeSection = useActiveSection(navItems)
 
-  const currentLang =
-    languages.find((l) => l.code === i18n.resolvedLanguage) ?? languages[0]
-
-  // Close the language menu on a click outside it or on Escape.
+  // At the top of the page the bar blends into the hero; once the page
+  // scrolls it gets a solid background and a soft shadow.
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    if (!langOpen) return
-    const onClick = (e: MouseEvent) => {
-      if (!langRef.current?.contains(e.target as Node)) setLangOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLangOpen(false)
-    }
-    document.addEventListener('mousedown', onClick)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [langOpen])
-
-  const changeLanguage = async (lang: string) => {
-    await i18n.changeLanguage(lang)
-    setLangOpen(false)
-  }
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 h-20 shadow-xl bg-gray-200 dark:bg-gray-800 transition-colors duration-300 z-50">
+    <header
+      className={`sticky top-0 h-20 z-50 backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 border-b ${
+        scrolled || menuOpen
+          ? 'bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-800 shadow-md'
+          : 'bg-white/60 dark:bg-gray-900/60 border-transparent'
+      }`}
+    >
       <nav className="h-[inherit] max-w-screen-lg flex items-center justify-between mx-auto p-4 md:p-6">
         {/* Logo */}
-        <a href="/" className="flex items-center space-x-2 rtl:space-x-reverse">
-          <FaMagento size={24} className="text-blue-600" aria-hidden />
-          <Typography variant="p" className="text-2xl" bold>
+        <a
+          href={homePath(i18n.resolvedLanguage)}
+          className="flex items-center space-x-2 rtl:space-x-reverse"
+        >
+          <Logo />
+          <Typography variant="p" className="font-display text-2xl" bold>
             Pablo
           </Typography>
         </a>
@@ -67,7 +54,7 @@ const NavBar: React.FC = () => {
                 aria-current={activeSection === item ? 'location' : undefined}
                 className="relative px-2 py-2 text-gray-800 dark:text-gray-200 cursor-pointer
                            transition-colors duration-300 hover:text-blue-600 dark:hover:text-blue-400
-                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600"
+                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400"
               >
                 {t(`nav.${item}`)}
                 <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 group-hover:w-full" />
@@ -78,73 +65,8 @@ const NavBar: React.FC = () => {
 
         {/* Right side controls */}
         <div className="flex items-center gap-4 relative">
-          {/* Language dropdown */}
-          <div className="relative" ref={langRef}>
-            <button
-              onClick={() => setLangOpen((open) => !open)}
-              aria-label={t('nav.language')}
-              aria-haspopup="listbox"
-              aria-expanded={langOpen}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300
-                         dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200
-                         shadow-sm hover:shadow-md transition-all duration-300"
-            >
-              <span aria-hidden>{currentLang.flag}</span>
-              <span className="font-semibold">{currentLang.label}</span>
-              <svg
-                className={`w-4 h-4 transition-transform duration-300 ${
-                  langOpen ? 'rotate-180' : 'rotate-0'
-                }`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-                aria-hidden
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-
-            {langOpen && (
-              <ul
-                role="listbox"
-                aria-label={t('nav.language')}
-                className="absolute top-12 right-0 w-32 bg-white dark:bg-gray-700
-                           rounded-xl shadow-lg overflow-hidden z-50"
-              >
-                {languages.map((lang) => (
-                  <li
-                    key={lang.code}
-                    role="option"
-                    aria-selected={lang.code === currentLang.code}
-                  >
-                    <button
-                      className="w-full cursor-pointer px-4 py-2 flex items-center gap-2 text-gray-800 dark:text-gray-200
-                                 hover:bg-gradient-to-r hover:from-blue-500 hover:to-blue-600
-                                 hover:text-white dark:hover:text-white transition-all duration-200"
-                      onClick={() => changeLanguage(lang.code)}
-                    >
-                      <span aria-hidden>{lang.flag}</span>
-                      <span className="text-sm">{lang.label}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            aria-label={t('nav.toggleTheme')}
-            className="rounded-full transition-transform duration-500 transform hover:rotate-180 text-gray-800 dark:text-gray-200"
-          >
-            {theme === 'light' ? <FiMoon size={24} /> : <FiSun size={24} />}
-          </button>
+          <LanguageSwitcher />
+          <ThemeToggle />
 
           {/* Hamburger menu (mobile and tablet) */}
           <button
@@ -173,7 +95,7 @@ const NavBar: React.FC = () => {
               href={`#${item}`}
               aria-current={activeSection === item ? 'location' : undefined}
               className="w-full text-gray-800 dark:text-gray-200 p-8 text-center
-                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 aria-[current=location]:underline"
+                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400 aria-[current=location]:underline"
               onClick={() => setMenuOpen(false)}
             >
               {t(`nav.${item}`)}

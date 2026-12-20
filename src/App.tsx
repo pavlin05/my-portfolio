@@ -1,12 +1,6 @@
 import React, { lazy } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './views/Home/Home'
-import AboutMe from './views/AboutMe'
-import Skills from './views/Skills'
-import Projects from './views/Projects'
-import Contact from './views/Contact'
-import NavBar from './components/Navbar'
-import Footer from './components/Footer'
+import Portfolio from './views/Portfolio/Portfolio'
 import SimpleLayout from './components/SimpleLayout/SimpleLayout'
 import NotFound from './views/NotFound/NotFound'
 
@@ -16,40 +10,33 @@ const PrivacyPolicy = lazy(() => import('./views/Animio/PrivacyPolicy'))
 const DeleteAccount = lazy(() => import('./views/Animio/DeleteAccount'))
 const ResetPassword = lazy(() => import('./views/Animio/ResetPassword'))
 
-const App: React.FC = () => {
+// The routes without a router, so the build-time prerender
+// (src/entry-server.tsx) can render them inside a StaticRouter.
+export const AppRoutes: React.FC = () => {
   return (
     <div className="bg-white dark:bg-gray-900 transition-colors duration-300 min-h-screen">
-      <BrowserRouter>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <NavBar />
-                <main className="max-w-screen-lg mx-auto">
-                  <Home />
-                  <AboutMe />
-                  <Skills />
-                  <Projects />
-                  {/*<Services/>*/}
-                  <Contact />
-                </main>
-                <Footer />
-              </>
-            }
-          />
-          <Route element={<SimpleLayout />}>
-            <Route path="/animio">
-              <Route path="privacy" element={<PrivacyPolicy />} />
-              <Route path="delete-account" element={<DeleteAccount />} />
-              <Route path="reset-password" element={<ResetPassword />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
+      <Routes>
+        {/* One URL per language (see src/lib/lang.ts). */}
+        <Route path="/" element={<Portfolio lang="it" />} />
+        <Route path="/en" element={<Portfolio lang="en" />} />
+        <Route path="/es" element={<Portfolio lang="es" />} />
+        <Route element={<SimpleLayout />}>
+          <Route path="/animio">
+            <Route path="privacy" element={<PrivacyPolicy />} />
+            <Route path="delete-account" element={<DeleteAccount />} />
+            <Route path="reset-password" element={<ResetPassword />} />
           </Route>
-        </Routes>
-      </BrowserRouter>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </div>
   )
 }
+
+const App: React.FC = () => (
+  <BrowserRouter>
+    <AppRoutes />
+  </BrowserRouter>
+)
 
 export default App

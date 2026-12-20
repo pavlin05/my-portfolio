@@ -109,7 +109,7 @@ const Skills: React.FC = () => {
         {groups.map((group) => (
           <div
             key={group.id}
-            className="flex flex-col gap-4 p-6 rounded-xl bg-gray-100 dark:bg-gray-800"
+            className="flex flex-col gap-4 p-4 sm:p-6 rounded-xl bg-gray-100 dark:bg-gray-800 border border-transparent transition-colors duration-300 hover:border-blue-400 dark:hover:border-blue-500"
           >
             <Typography variant="h3" bold className="text-xl">
               {t(`skills.categories.${group.id}`)}
@@ -118,7 +118,7 @@ const Skills: React.FC = () => {
               {group.skills.map(({ label, icon: Icon, className }) => (
                 <li
                   key={label}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-gray-900 shadow-sm"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-gray-900 shadow-sm transition-[transform,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
                 >
                   <Icon className={`w-6 h-6 ${className}`} aria-hidden />
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-200">

@@ -31,7 +31,7 @@ VITE_SUPABASE_ANON_KEY=...
 | Command             | What it does                    |
 | ------------------- | ------------------------------- |
 | `bun run dev`       | Start the dev server            |
-| `bun run build`     | Production build to `dist/`     |
+| `bun run build`     | Production build to `dist/`, with prerendered pages |
 | `bun run preview`   | Serve the production build      |
 | `bun run lint`      | Check the code with ESLint      |
 | `bun run lint:fix`  | Fix lint and formatting issues  |

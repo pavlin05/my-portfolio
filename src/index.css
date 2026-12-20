@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Self-hosted fonts (imported in src/main.tsx): Inter for text,
+   Space Grotesk for headings (font-display). */
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+}
+
+/* A clear outline on whatever has keyboard focus (not on mouse clicks). */
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-blue-500);
+        outline-offset: 2px;
+    }
+}
+
+/* Prerendered HTML served for another path (see index.html). */
+.prerender-other [data-prerender] {
+    display: none;
+}
+
 /* Native smooth scrolling for the #section links in the navbar and in Home.
    scroll-padding keeps section titles below the 80px sticky header. */
 html {
@@ -13,17 +33,43 @@ html {
     }
 }
 
-/* Animazione del cursore della scritta animata in Home */
+/* Home background: a dot grid that fades out at the edges, plus a soft
+   blue glow behind the photo. Both fade to transparent, so the edges of
+   the centred column never show. */
+.hero-backdrop {
+    --dot: rgb(37 99 235 / 0.18);
+    --glow: rgb(59 130 246 / 0.18);
+    background-image:
+        radial-gradient(circle at 70% 45%, var(--glow), transparent 55%),
+        radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 100% 100%, 22px 22px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+.dark .hero-backdrop {
+    --dot: rgb(96 165 250 / 0.16);
+    --glow: rgb(59 130 246 / 0.16);
+}
+
+/* Cursore della scritta animata in Home: un lampeggio al secondo */
 .typewriter-cursor {
     opacity: 1;
-    animation: blink 0.3s infinite alternate;
+    animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {
     50% {
-        opacity: 1;
-    }
-    100% {
         opacity: 0;
+    }
+}
+/* Sections fade in the first time they scroll into view (see Section.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.reveal-hidden {
+        opacity: 0;
+        transform: translateY(1.5rem);
     }
 }

@@ -4,10 +4,16 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import it from './locales/it.json'
 import en from './locales/en.json'
 import es from './locales/es.json'
+import { langFromPath } from './lib/lang'
 
 // Translations are bundled with the code (src/locales/*.json), so the page
 // renders without waiting for an extra request.
-// Language order: ?lang= in the URL, then the user's last choice, then the browser.
+// On the portfolio ("/", "/en", "/es") the URL sets the language. Elsewhere
+// (Animio pages, 404) the order is: ?lang= in the URL, then the user's last
+// choice, then the browser.
+const pathLang =
+  typeof location === 'undefined' ? undefined : langFromPath(location.pathname)
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -17,6 +23,7 @@ i18n
       en: { translation: en },
       es: { translation: es },
     },
+    lng: pathLang,
     fallbackLng: 'it',
     supportedLngs: ['it', 'en', 'es'],
     nonExplicitSupportedLngs: true, // "it-IT" -> "it"
@@ -33,9 +40,12 @@ i18n
   })
 
 // Keep <html lang> in sync for screen readers and search engines.
-document.documentElement.lang = i18n.resolvedLanguage ?? 'it'
-i18n.on('languageChanged', (lng) => {
-  document.documentElement.lang = lng
-})
+// (No document at build time, when the pages are prerendered.)
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'it'
+  i18n.on('languageChanged', (lng) => {
+    document.documentElement.lang = lng
+  })
+}
 
 export default i18n

@@ -29,11 +29,14 @@ const AboutMe: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 place-items-start">
         <dl className="flex flex-col gap-4 w-full">
           {information.map((info) => (
-            <div key={info.label} className="flex flex-wrap gap-x-4">
-              <dt className="w-36 font-bold text-gray-800 dark:text-gray-200">
+            <div
+              key={info.label}
+              className="flex flex-col sm:flex-row sm:gap-x-4"
+            >
+              <dt className="shrink-0 sm:w-36 font-bold text-gray-800 dark:text-gray-200">
                 {info.label}
               </dt>
-              <dd className="text-gray-800 dark:text-gray-400 break-all">
+              <dd className="text-gray-800 dark:text-gray-300 break-all">
                 {info.href ? (
                   <a
                     href={info.href}

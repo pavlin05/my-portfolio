@@ -1,15 +1,15 @@
 import React from 'react'
 import { tv, VariantProps } from 'tailwind-variants'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 const typography = tv({
   base: '',
   variants: {
     variant: {
-      h1: 'text-4xl font-bold',
-      h2: 'text-3xl font-semibold',
-      h3: 'text-2xl font-semibold',
-      h4: 'text-xl font-medium',
+      h1: 'font-display text-4xl font-bold tracking-tight',
+      h2: 'font-display text-3xl font-semibold tracking-tight',
+      h3: 'font-display text-2xl font-semibold',
+      h4: 'font-display text-xl font-medium',
       p: 'text-base',
       span: 'text-sm',
     },
@@ -18,7 +18,7 @@ const typography = tv({
       false: 'font-normal',
     },
     textColor: {
-      default: 'text-gray-800 dark:text-gray-400',
+      default: 'text-gray-800 dark:text-gray-300',
       primary: 'text-blue-600',
       secondary: 'text-purple-600',
       success: 'text-green-600',
@@ -27,6 +27,14 @@ const typography = tv({
       black: 'text-black',
     },
   },
+  compoundVariants: [
+    {
+      // Headings stand out from body text, also in dark mode.
+      variant: ['h1', 'h2', 'h3', 'h4'],
+      textColor: 'default',
+      class: 'text-gray-900 dark:text-gray-100',
+    },
+  ],
   defaultVariants: {
     variant: 'p',
     bold: false,

@@ -31,18 +31,36 @@
     <meta property="og:locale:alternate" content="es_ES"/>
     <meta name="twitter:card" content="summary"/>
 
-    <!-- Apply the theme before the page paints, so it never flashes light first.
-         Same rule as src/hooks/useTheme.ts: saved choice, else system setting. -->
-    <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('theme')
-                var dark = saved ? saved === 'dark'
-                    : window.matchMedia('(prefers-color-scheme: dark)').matches
-                if (dark) document.documentElement.classList.add('dark')
-            } catch (e) {}
-        })()
+    <!-- Structured data for search engines (schema.org Person).
+         Keep in step with src/config/site.ts. -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Pablo Munoz",
+          "jobTitle": "Full Stack Developer",
+          "url": "https://www.pablo-munoz.com/",
+          "image": "https://www.pablo-munoz.com/images/og-image.jpg",
+          "knowsAbout": ["React", "TypeScript", "React Native", "Expo", "Node.js"],
+          "sameAs": [
+            "https://github.com/pavlin05",
+            "https://www.linkedin.com/in/pablo-munoz-001975144/"
+          ]
+        }
     </script>
+
+    <!-- Runs before the page paints. On one line, and the same on every
+         page, so the Content-Security-Policy in customHttp.yml can allow it
+         by its hash whatever the line endings: after changing it, update
+         that hash (scripts/csp.test.ts fails until they match).
+         1. Theme: saved choice ('theme'), else the system setting, as in
+            src/hooks/useTheme.ts.
+         2. Language: a person (not a crawler) opening "/" whose ?lang=,
+            saved ('i18nextLng') or browser language is English or Spanish
+            goes to /en or /es.
+         3. Prerendered HTML (scripts/prerender.ts) served for another path
+            (data-route differs) is hidden, so no wrong page flashes. -->
+    <script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('theme');if(s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches)h.classList.add('dark')}catch(e){}var p=location.pathname.replace(/\/+$/,'')||'/';try{if(p==='/'&&!/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|whatsapp|telegram|linkedin|twitter|discord|slack/i.test(navigator.userAgent)){var l=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('i18nextLng')||navigator.language||'').slice(0,2).toLowerCase();if(l==='en'||l==='es')location.replace('/'+l+location.hash)}}catch(e){}var r=h.getAttribute('data-route');if(r&&r!==p)h.classList.add('prerender-other')})()</script>
 </head>
 <body>
 <div id="root"></div>

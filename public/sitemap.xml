@@ -1,12 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Keep in step with the pages in scripts/prerender.ts. The three
+     portfolio URLs list each other as language versions (hreflang). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.pablo-munoz.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.pablo-munoz.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pablo-munoz.com/en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pablo-munoz.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pablo-munoz.com/"/>
+  </url>
+  <url>
+    <loc>https://www.pablo-munoz.com/en</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.pablo-munoz.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pablo-munoz.com/en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pablo-munoz.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pablo-munoz.com/"/>
+  </url>
+  <url>
+    <loc>https://www.pablo-munoz.com/es</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.pablo-munoz.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pablo-munoz.com/en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.pablo-munoz.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pablo-munoz.com/"/>
   </url>
   <url>
     <loc>https://www.pablo-munoz.com/animio/privacy</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.pablo-munoz.com/animio/delete-account</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
