@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { homePath, langFromPath } from '../../lib/lang'
 
 const languages = [
   { code: 'it', label: 'IT', flag: '🇮🇹' },
@@ -12,6 +14,8 @@ const LanguageSwitcher: React.FC = () => {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const { t, i18n } = useTranslation()
+  const location = useLocation()
+  const navigate = useNavigate()
 
   const currentLang =
     languages.find((l) => l.code === i18n.resolvedLanguage) ?? languages[0]
@@ -33,8 +37,11 @@ const LanguageSwitcher: React.FC = () => {
     }
   }, [open])
 
+  // On the portfolio each language has its own URL, so switching also
+  // moves to "/", "/en" or "/es". Other pages only change the language.
   const changeLanguage = async (lang: string) => {
     await i18n.changeLanguage(lang)
+    if (langFromPath(location.pathname)) navigate(homePath(lang))
     setOpen(false)
   }
 
@@ -42,7 +49,8 @@ const LanguageSwitcher: React.FC = () => {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((value) => !value)}
-        aria-label={t('nav.language')}
+        // Starts with the visible text ("IT"), as screen-reader users hear it.
+        aria-label={`${currentLang.label} – ${t('nav.language')}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300

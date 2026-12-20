@@ -11,7 +11,8 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-gray-200 dark:bg-gray-800 transition-colors duration-300">
       <div className="max-w-screen-lg mx-auto flex flex-col md:flex-row items-center justify-between gap-4 p-6 text-sm text-gray-700 dark:text-gray-300">
-        <p>
+        {/* The year can differ from the prerendered one (built last year). */}
+        <p suppressHydrationWarning>
           © {year} {site.name}. {t('footer.rights')}
         </p>
         <div className="flex items-center gap-5">

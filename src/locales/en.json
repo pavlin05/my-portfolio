@@ -1,4 +1,16 @@
 {
+  "meta": {
+    "home": {
+      "title": "Pablo Munoz – Full Stack Developer",
+      "description": "Portfolio of Pablo Munoz, Full Stack developer: React, TypeScript, React Native and Expo for web and mobile apps, Node.js for the backend."
+    },
+    "privacy": {
+      "description": "Animio privacy policy: what data the app collects, for what purposes, which providers it is shared with and how to delete it."
+    },
+    "deleteAccount": {
+      "description": "How to delete your Animio account and the associated data."
+    }
+  },
   "nav": {
     "home": "Home",
     "aboutMe": "About Me",

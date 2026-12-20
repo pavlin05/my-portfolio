@@ -16,6 +16,11 @@
     }
 }
 
+/* Prerendered HTML served for another path (see index.html). */
+.prerender-other [data-prerender] {
+    display: none;
+}
+
 /* Native smooth scrolling for the #section links in the navbar and in Home.
    scroll-padding keeps section titles below the 80px sticky header. */
 html {

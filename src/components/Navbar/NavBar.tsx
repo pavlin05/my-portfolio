@@ -6,12 +6,13 @@ import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle/ThemeToggle'
 import { useTranslation } from 'react-i18next'
 import useActiveSection from '../../hooks/useActiveSection'
+import { homePath } from '../../lib/lang'
 
 const navItems = ['home', 'aboutMe', 'skills', 'projects', 'contact'] as const
 
 const NavBar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const activeSection = useActiveSection(navItems)
 
   // At the top of the page the bar blends into the hero; once the page
@@ -34,7 +35,10 @@ const NavBar: React.FC = () => {
     >
       <nav className="h-[inherit] max-w-screen-lg flex items-center justify-between mx-auto p-4 md:p-6">
         {/* Logo */}
-        <a href="/" className="flex items-center space-x-2 rtl:space-x-reverse">
+        <a
+          href={homePath(i18n.resolvedLanguage)}
+          className="flex items-center space-x-2 rtl:space-x-reverse"
+        >
           <Logo />
           <Typography variant="p" className="font-display text-2xl" bold>
             Pablo
@@ -50,7 +54,7 @@ const NavBar: React.FC = () => {
                 aria-current={activeSection === item ? 'location' : undefined}
                 className="relative px-2 py-2 text-gray-800 dark:text-gray-200 cursor-pointer
                            transition-colors duration-300 hover:text-blue-600 dark:hover:text-blue-400
-                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600"
+                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400"
               >
                 {t(`nav.${item}`)}
                 <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 group-hover:w-full" />
@@ -91,7 +95,7 @@ const NavBar: React.FC = () => {
               href={`#${item}`}
               aria-current={activeSection === item ? 'location' : undefined}
               className="w-full text-gray-800 dark:text-gray-200 p-8 text-center
-                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 aria-[current=location]:underline"
+                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400 aria-[current=location]:underline"
               onClick={() => setMenuOpen(false)}
             >
               {t(`nav.${item}`)}

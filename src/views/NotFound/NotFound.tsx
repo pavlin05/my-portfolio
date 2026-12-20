@@ -2,9 +2,10 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Typography from '../../components/Ui/Typography'
+import { homePath } from '../../lib/lang'
 
 const NotFound: React.FC = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <main className="max-w-3xl mx-auto px-6 py-24 flex flex-col items-center text-center gap-4">
@@ -16,7 +17,7 @@ const NotFound: React.FC = () => {
       </Typography>
       <Typography>{t('notFound.description')}</Typography>
       <Link
-        to="/"
+        to={homePath(i18n.resolvedLanguage)}
         className="mt-4 px-5 py-2.5 rounded-lg bg-blue-600 dark:bg-blue-500 text-white font-bold hover:bg-blue-700 dark:hover:bg-blue-400 transition-colors duration-300"
       >
         {t('notFound.backHome')}

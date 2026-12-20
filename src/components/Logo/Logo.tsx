@@ -9,10 +9,10 @@ type LogoProps = {
 // Decorative: the link around it carries the accessible name.
 const Logo: React.FC<LogoProps> = ({ className }) => (
   <img
-    src="/logo192.png"
+    src="/images/logo-64.webp"
     alt=""
-    width={192}
-    height={192}
+    width={64}
+    height={64}
     className={twMerge('w-8 h-8', className)}
   />
 )

@@ -1,16 +1,8 @@
 import React, { lazy } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './views/Home/Home'
-import AboutMe from './views/AboutMe'
-import Skills from './views/Skills'
-import Projects from './views/Projects'
-import Contact from './views/Contact'
-import NavBar from './components/Navbar'
-import Footer from './components/Footer'
+import Portfolio from './views/Portfolio/Portfolio'
 import SimpleLayout from './components/SimpleLayout/SimpleLayout'
 import NotFound from './views/NotFound/NotFound'
-import BackToTop from './components/BackToTop/BackToTop'
-import SkipLink from './components/SkipLink/SkipLink'
 
 // The Animio pages (and Supabase, used by ResetPassword) are loaded only
 // when one of them is opened, so portfolio visitors never download them.
@@ -24,29 +16,10 @@ export const AppRoutes: React.FC = () => {
   return (
     <div className="bg-white dark:bg-gray-900 transition-colors duration-300 min-h-screen">
       <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <SkipLink />
-              <NavBar />
-              <main
-                id="main-content"
-                tabIndex={-1}
-                className="max-w-screen-lg mx-auto outline-none"
-              >
-                <Home />
-                <AboutMe />
-                <Skills />
-                <Projects />
-                {/*<Services/>*/}
-                <Contact />
-              </main>
-              <Footer />
-              <BackToTop />
-            </>
-          }
-        />
+        {/* One URL per language (see src/lib/lang.ts). */}
+        <Route path="/" element={<Portfolio lang="it" />} />
+        <Route path="/en" element={<Portfolio lang="en" />} />
+        <Route path="/es" element={<Portfolio lang="es" />} />
         <Route element={<SimpleLayout />}>
           <Route path="/animio">
             <Route path="privacy" element={<PrivacyPolicy />} />

@@ -29,7 +29,7 @@ type Project = {
   features: string[] // translation keys under projects.<id>.features
   technologies: Technology[]
   links: ProjectLink[]
-  image: string
+  image: { src: string; width: number; height: number; srcSet?: string }
   imageFit: 'contain' | 'cover'
 }
 
@@ -74,7 +74,7 @@ const projects: Project[] = [
         icon: SiGoogleplay,
       },
     ],
-    image: '/images/animio_logo.webp',
+    image: { src: '/images/animio_logo.webp', width: 512, height: 512 },
     imageFit: 'contain',
   },
   {
@@ -93,7 +93,13 @@ const projects: Project[] = [
         icon: SiGithub,
       },
     ],
-    image: '/images/fakestore-vue.webp',
+    image: {
+      src: '/images/fakestore-vue.webp',
+      width: 1200,
+      height: 662,
+      srcSet:
+        '/images/fakestore-vue-640.webp 640w, /images/fakestore-vue.webp 1200w',
+    },
     imageFit: 'cover',
   },
 ]
@@ -108,7 +114,12 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
     <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md transition-[transform,box-shadow,border-color] duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl motion-safe:hover:-translate-y-1">
       <div className="aspect-video bg-gray-100 dark:bg-gray-900">
         <img
-          src={project.image}
+          src={project.image.src}
+          srcSet={project.image.srcSet}
+          // Half of the 1024px column from md up, else the screen width.
+          sizes="(min-width: 768px) 440px, 100vw"
+          width={project.image.width}
+          height={project.image.height}
           alt={name}
           loading="lazy"
           className={`w-full h-full ${
