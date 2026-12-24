@@ -28,7 +28,7 @@ const ThemeToggle: React.FC = () => {
       onClick={cycleTheme}
       aria-label={label}
       title={label}
-      className="grid place-items-center w-9 h-9 rounded-full text-gray-800 dark:text-gray-200
+      className="grid place-items-center w-9 h-9 rounded-full text-foreground
                  hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
     >
       {icons[preference]}

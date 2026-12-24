@@ -1,5 +1,83 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Used by the shadcn components (src/components/shadcn). Base UI marks the
+   other states with plain attributes (data-open, data-active...). */
+@custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
+@custom-variant data-vertical (&:where([data-orientation="vertical"]));
+
+/* Colours of the whole site, one value per theme: change them here. The
+   names are the ones shadcn components expect, plus link and heading.
+   Use them as classes: bg-background, text-link, border-border... */
+:root {
+    --background: var(--color-white);
+    --foreground: var(--color-gray-800);
+    --heading: var(--color-gray-900);
+    --link: var(--color-blue-600);
+    --card: var(--color-white);
+    --card-foreground: var(--color-gray-800);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-gray-800);
+    --primary: var(--color-blue-600);
+    --primary-foreground: var(--color-white);
+    --secondary: var(--color-gray-200);
+    --secondary-foreground: var(--color-gray-800);
+    --muted: var(--color-gray-100);
+    --muted-foreground: var(--color-gray-600);
+    --accent: var(--color-gray-100);
+    --accent-foreground: var(--color-gray-900);
+    --destructive: var(--color-red-700);
+    --border: var(--color-gray-200);
+    --input: var(--color-gray-300);
+    --ring: var(--color-blue-500);
+}
+
+.dark {
+    --background: var(--color-gray-900);
+    --foreground: var(--color-gray-200);
+    --heading: var(--color-gray-100);
+    --link: var(--color-blue-400);
+    --card: var(--color-gray-800);
+    --card-foreground: var(--color-gray-200);
+    --popover: var(--color-gray-800);
+    --popover-foreground: var(--color-gray-200);
+    --primary: var(--color-blue-600);
+    --primary-foreground: var(--color-white);
+    --secondary: var(--color-gray-800);
+    --secondary-foreground: var(--color-gray-200);
+    --muted: var(--color-gray-800);
+    --muted-foreground: var(--color-gray-400);
+    --accent: var(--color-gray-700);
+    --accent-foreground: var(--color-gray-100);
+    --destructive: var(--color-red-400);
+    --border: var(--color-gray-700);
+    --input: var(--color-gray-600);
+    --ring: var(--color-blue-500);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-heading: var(--heading);
+    --color-link: var(--link);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
 
 /* Self-hosted fonts (imported in src/main.tsx): Inter for text,
    Space Grotesk for headings (font-display). */
@@ -8,8 +86,19 @@
     --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
 }
 
-/* A clear outline on whatever has keyboard focus (not on mouse clicks). */
 @layer base {
+    /* Colour of borders that do not set one: shadcn components rely on it. */
+    *,
+    ::before,
+    ::after {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* A clear outline on whatever has keyboard focus (not on mouse clicks). */
     :focus-visible {
         outline: 2px solid var(--color-blue-500);
         outline-offset: 2px;

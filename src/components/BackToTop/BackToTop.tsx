@@ -25,8 +25,8 @@ const BackToTop: React.FC = () => {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={`fixed bottom-6 right-6 z-40 grid place-items-center w-12 h-12 rounded-full
-                  bg-blue-600 dark:bg-blue-500 text-white shadow-lg
-                  hover:bg-blue-700 dark:hover:bg-blue-400 transition-all duration-300
+                  bg-primary text-primary-foreground shadow-lg
+                  hover:bg-[color-mix(in_oklch,var(--primary),black_12%)] transition-all duration-300
                   ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
     >
       <FaArrowUp aria-hidden />

@@ -1,9 +1,8 @@
 import React from 'react'
-import { tv, VariantProps } from 'tailwind-variants'
-import { twMerge } from 'tailwind-variants'
+import { cva, type VariantProps } from 'class-variance-authority'
+import { cn } from 'cn'
 
-const typography = tv({
-  base: '',
+const typography = cva('', {
   variants: {
     variant: {
       h1: 'font-display text-4xl font-bold tracking-tight',
@@ -18,7 +17,7 @@ const typography = tv({
       false: 'font-normal',
     },
     textColor: {
-      default: 'text-gray-800 dark:text-gray-300',
+      default: 'text-foreground',
       primary: 'text-blue-600',
       secondary: 'text-purple-600',
       success: 'text-green-600',
@@ -32,7 +31,7 @@ const typography = tv({
       // Headings stand out from body text, also in dark mode.
       variant: ['h1', 'h2', 'h3', 'h4'],
       textColor: 'default',
-      class: 'text-gray-900 dark:text-gray-100',
+      class: 'text-heading',
     },
   ],
   defaultVariants: {
@@ -64,7 +63,7 @@ const Typography: React.FC<TypographyProps> = ({
 
   return (
     <Component
-      className={twMerge(typography({ variant, bold, textColor }), className)}
+      className={cn(typography({ variant, bold, textColor }), className)}
       {...props}
     >
       {children}

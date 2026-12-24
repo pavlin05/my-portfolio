@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
+import { buttonVariants } from '../../components/shadcn/button'
 import useTypewriter from '../../hooks/useTypewriter'
 import { site } from '../../config/site'
 import { SiGithub } from 'react-icons/si'
@@ -37,9 +38,7 @@ const Home: React.FC = () => {
         </Typography>
         <Typography variant="p" className="text-xl font-medium" aria-hidden>
           &#60;&nbsp;
-          <span className="text-blue-600 dark:text-blue-400 font-bold">
-            {typed}
-          </span>
+          <span className="text-link font-bold">{typed}</span>
           <span className="typewriter-cursor">|</span>
           &#47;&#62;
         </Typography>
@@ -48,15 +47,15 @@ const Home: React.FC = () => {
         </Typography>
 
         <div className="flex flex-wrap gap-3 mt-2">
-          <a
-            href="#contact"
-            className="cursor-pointer px-5 py-2.5 rounded-lg bg-blue-600 dark:bg-blue-500 text-white font-bold hover:bg-blue-700 dark:hover:bg-blue-400 transition-colors duration-300"
-          >
+          <a href="#contact" className={buttonVariants({ size: 'lg' })}>
             {t('home.contactMe')}
           </a>
           <a
             href="#projects"
-            className="cursor-pointer px-5 py-2.5 rounded-lg border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-50 dark:hover:bg-gray-800 transition-colors duration-300"
+            className={buttonVariants({
+              size: 'lg',
+              variant: 'outlinePrimary',
+            })}
           >
             {t('home.seeProjects')}
           </a>
@@ -72,7 +71,7 @@ const Home: React.FC = () => {
                 {...(href.startsWith('http')
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
-                className="grid place-items-center w-10 h-10 rounded-full text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300"
+                className="grid place-items-center w-10 h-10 rounded-full text-foreground bg-muted hover:text-link transition-colors duration-300"
               >
                 <Icon className="w-5 h-5" aria-hidden />
               </a>
@@ -82,7 +81,7 @@ const Home: React.FC = () => {
       </div>
 
       <div className="flex justify-center order-1 md:order-2">
-        <div className="w-48 h-48 sm:w-[350px] sm:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full border-4 sm:border-[6px] border-blue-600 dark:border-blue-400 overflow-hidden shadow-2xl shadow-blue-600/25 dark:shadow-blue-400/20">
+        <div className="w-48 h-48 sm:w-[350px] sm:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full border-4 sm:border-[6px] border-link overflow-hidden shadow-2xl shadow-blue-600/25 dark:shadow-blue-400/20">
           <img
             src="/images/image01.webp"
             // 400px wide on phones (192px circle), 800px on larger screens.

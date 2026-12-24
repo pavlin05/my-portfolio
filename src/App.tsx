@@ -9,6 +9,8 @@ import NotFound from './views/NotFound/NotFound'
 const PrivacyPolicy = lazy(() => import('./views/Animio/PrivacyPolicy'))
 const DeleteAccount = lazy(() => import('./views/Animio/DeleteAccount'))
 const ResetPassword = lazy(() => import('./views/Animio/ResetPassword'))
+// Private dashboard, not linked from anywhere on the site.
+const Admin = lazy(() => import('./views/Admin/Admin'))
 
 // The routes without a router, so the build-time prerender
 // (src/entry-server.tsx) can render them inside a StaticRouter.
@@ -20,6 +22,7 @@ export const AppRoutes: React.FC = () => {
         <Route path="/" element={<Portfolio lang="it" />} />
         <Route path="/en" element={<Portfolio lang="en" />} />
         <Route path="/es" element={<Portfolio lang="es" />} />
+        <Route path="/animio/admin/*" element={<Admin />} />
         <Route element={<SimpleLayout />}>
           <Route path="/animio">
             <Route path="privacy" element={<PrivacyPolicy />} />

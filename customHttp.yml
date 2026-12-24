@@ -18,9 +18,19 @@ customHeaders:
         value: 'camera=(), microphone=(), geolocation=(), payment=()'
       # Only this site's own files run. The hash is the inline script of
       # index.html (scripts/csp.test.ts checks it). connect-src: Supabase,
-      # used by /animio/reset-password.
+      # used by /animio/reset-password and /animio/admin.
+      # img-src: the pet photos in /animio/admin.
       - key: 'Content-Security-Policy'
-        value: "default-src 'self'; script-src 'self' 'sha256-s+C8NbNNL6okvrxQpiUsMidMwjvndmOoWWpYnct4CUY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' 'sha256-s+C8NbNNL6okvrxQpiUsMidMwjvndmOoWWpYnct4CUY='; style-src 'self'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # The private dashboard stays out of search engines.
+  - pattern: '/animio/admin'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
+  - pattern: '/animio/admin/*'
+    headers:
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
   # Vite puts a content hash in every file name under /assets, so a
   # changed file always gets a new name: browsers can keep them a year.
   - pattern: '/assets/*'

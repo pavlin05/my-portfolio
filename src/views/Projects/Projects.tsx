@@ -14,6 +14,9 @@ import {
 import { FiChevronDown, FiExternalLink } from 'react-icons/fi'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
 import Typography from '../../components/Ui/Typography'
+import { Badge } from '../../components/shadcn/badge'
+import { Button, buttonVariants } from '../../components/shadcn/button'
+import { Card } from '../../components/shadcn/card'
 import { site } from '../../config/site'
 
 type Technology = { label: string; icon: IconType; className: string }
@@ -111,8 +114,11 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const detailsId = useId()
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-md transition-[transform,box-shadow,border-color] duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl motion-safe:hover:-translate-y-1">
-      <div className="aspect-video bg-gray-100 dark:bg-gray-900">
+    <Card
+      render={<article />}
+      className="gap-0 py-0 text-base shadow-md transition-[transform,box-shadow,border-color] duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-xl motion-safe:hover:-translate-y-1"
+    >
+      <div className="aspect-video bg-muted dark:bg-background">
         <img
           src={project.image.src}
           srcSet={project.image.srcSet}
@@ -132,11 +138,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
 
       <div className="flex flex-col gap-5 p-4 sm:p-6 flex-1">
         <div className="flex flex-col gap-2">
-          <Typography
-            variant="h3"
-            bold
-            className="text-blue-600 dark:text-blue-400"
-          >
+          <Typography variant="h3" bold className="text-link">
             {name}
           </Typography>
           <div id={detailsId} className="flex flex-col gap-4">
@@ -153,7 +155,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
                 <Typography variant="h4" bold className="text-lg">
                   {t('projects.featuresTitle')}
                 </Typography>
-                <ul className="list-disc list-inside flex flex-col gap-1 text-sm text-gray-800 dark:text-gray-300">
+                <ul className="list-disc list-inside flex flex-col gap-1 text-sm">
                   {project.features.map((feature) => (
                     <li key={feature}>
                       {t(`projects.${project.id}.features.${feature}`)}
@@ -164,19 +166,20 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
             )}
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="link"
             onClick={() => setExpanded((open) => !open)}
             aria-expanded={expanded}
             aria-controls={detailsId}
-            className="self-start flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            className="self-start h-auto gap-1 px-0"
           >
             {expanded ? t('projects.readLess') : t('projects.readMore')}
             <FiChevronDown
               className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
               aria-hidden
             />
-          </button>
+          </Button>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -185,12 +188,14 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           </Typography>
           <ul className="flex flex-wrap gap-2">
             {project.technologies.map(({ label, icon: Icon, className }) => (
-              <li
-                key={label}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-900 text-xs font-medium text-gray-800 dark:text-gray-200"
-              >
-                <Icon className={`w-4 h-4 ${className}`} aria-hidden />
-                {label}
+              <li key={label}>
+                <Badge
+                  variant="secondary"
+                  className="h-auto gap-1.5 border-0 px-2.5 py-1 bg-muted dark:bg-background [&>svg]:size-4!"
+                >
+                  <Icon className={className} aria-hidden />
+                  {label}
+                </Badge>
               </li>
             ))}
           </ul>
@@ -203,15 +208,15 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 dark:bg-blue-500 text-white text-sm font-bold hover:bg-blue-700 dark:hover:bg-blue-400 transition-colors duration-300"
+              className={buttonVariants()}
             >
-              <Icon className="w-4 h-4" aria-hidden />
+              <Icon aria-hidden />
               {t(labelKey)}
             </a>
           ))}
         </div>
       </div>
-    </article>
+    </Card>
   )
 }
 

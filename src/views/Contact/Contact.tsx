@@ -10,6 +10,7 @@ import { IconType } from 'react-icons'
 import { useTranslation } from 'react-i18next'
 import Typography from '../../components/Ui/Typography'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
+import { Card } from '../../components/shadcn/card'
 import { site } from '../../config/site'
 
 type ContactItem = {
@@ -56,14 +57,18 @@ const ContactCard: React.FC<{ contact: ContactItem }> = ({ contact }) => {
   const Icon = contact.icon
   const isMail = contact.url.startsWith('mailto:')
   return (
-    <a
-      href={contact.url}
-      {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}
-      className="flex flex-col items-center justify-center gap-2 w-full h-36 md:h-40 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-transform duration-300 hover:scale-105"
+    <Card
+      render={
+        <a
+          href={contact.url}
+          {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}
+        />
+      }
+      className="items-center justify-center gap-2 w-full h-36 md:h-40 border-transparent bg-muted text-base text-heading transition-transform duration-300 hover:scale-105"
     >
       <Icon className={`w-12 h-12 ${contact.className}`} aria-hidden />
       <span className="font-bold">{contact.label}</span>
-    </a>
+    </Card>
   )
 }
 

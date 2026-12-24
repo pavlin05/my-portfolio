@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import Typography from '../../components/Ui/Typography'
+import { Button } from '../../components/shadcn/button'
+import { Input } from '../../components/shadcn/input'
+import { Label } from '../../components/shadcn/label'
 import useQueryLang from '../../hooks/useQueryLang.ts'
 import { useTranslation } from 'react-i18next'
 
@@ -26,7 +29,8 @@ const ResetPassword: React.FC = () => {
     }
   }, [])
 
-  const handleReset = async () => {
+  const handleReset = async (event: React.FormEvent) => {
+    event.preventDefault()
     if (!canReset) {
       setMessage(t('animio.resetPassword.messages.invalid'))
       return
@@ -62,29 +66,43 @@ const ResetPassword: React.FC = () => {
         {t('animio.resetPassword.description')}
       </Typography>
 
-      <input
-        type="password"
-        placeholder={t('animio.resetPassword.newPassword')}
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="w-full p-3 mb-4 border rounded-md bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      <input
-        type="password"
-        placeholder={t('animio.resetPassword.confirmPassword')}
-        value={confirm}
-        onChange={(e) => setConfirm(e.target.value)}
-        className="w-full p-3 mb-4 border rounded-md bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
+      <form onSubmit={handleReset} className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="password">
+            {t('animio.resetPassword.newPassword')}
+          </Label>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            className="h-11"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="confirm">
+            {t('animio.resetPassword.confirmPassword')}
+          </Label>
+          <Input
+            id="confirm"
+            type="password"
+            autoComplete="new-password"
+            className="h-11"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+        </div>
+        <Button type="submit" size="lg">
+          {t('animio.resetPassword.button')}
+        </Button>
+      </form>
 
-      <button
-        onClick={handleReset}
-        className="w-full py-3 px-6 bg-blue-600 text-white font-bold rounded-md hover:opacity-90 transition-opacity duration-200"
-      >
-        {t('animio.resetPassword.button')}
-      </button>
-
-      {message && <p className="mt-4 text-base">{message}</p>}
+      {message && (
+        <p role="status" className="mt-4 text-base">
+          {message}
+        </p>
+      )}
     </main>
   )
 }

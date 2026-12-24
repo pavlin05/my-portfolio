@@ -105,7 +105,7 @@
     "privacy": {
       "title": "Privacy Policy – Animio",
       "lastUpdated": "Last updated",
-      "lastUpdatedDate": "December 20, 2026",
+      "lastUpdatedDate": "December 24, 2026",
       "index": "Index",
       "sections": {
         "intro": "Introduction",
@@ -147,7 +147,7 @@
             "count active users and see which devices and app versions are in use, for support, compatibility and improvements;",
             "detect crashes, errors and performance issues;",
             "deliver app updates;",
-            "provide user support."
+            "provide user support: to do so, the data controller may view account, installation, pet, visit and medication data, and each access is logged."
           ],
           "note": "Data is not used for advertising, profiling or tracking across apps."
         },

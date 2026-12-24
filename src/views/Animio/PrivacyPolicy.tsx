@@ -14,7 +14,7 @@ const SectionBody: React.FC<{ content: SectionContent }> = ({ content }) => {
   return (
     <div className="flex flex-col gap-3 leading-relaxed">
       {content.lead && <Typography>{content.lead}</Typography>}
-      <ul className="list-disc pl-6 flex flex-col gap-1.5 text-gray-800 dark:text-gray-300">
+      <ul className="list-disc pl-6 flex flex-col gap-1.5 text-foreground">
         {content.items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -54,26 +54,20 @@ const PrivacyPolicy: React.FC = () => {
         <Typography variant="h1" bold>
           {t('animio.privacy.title')}
         </Typography>
-        <Typography
-          variant="p"
-          className="mt-1 text-sm text-gray-600 dark:text-gray-400"
-        >
+        <Typography variant="p" className="mt-1 text-sm text-muted-foreground">
           {t('animio.privacy.lastUpdated')}: {lastUpdated}
         </Typography>
       </header>
 
       {/* Nav / Index */}
-      <nav className="mb-10 p-4 border rounded-xl bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700">
+      <nav className="mb-10 p-4 border rounded-xl bg-muted border-border">
         <Typography variant="p" className="font-medium mb-2">
           {t('animio.privacy.index')}
         </Typography>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm">
           {sections.map((sec) => (
             <li key={sec}>
-              <a
-                href={`#${sec}`}
-                className="text-blue-600 dark:text-blue-400 hover:underline"
-              >
+              <a href={`#${sec}`} className="text-link hover:underline">
                 {t(`animio.privacy.sections.${sec}`)}
               </a>
             </li>

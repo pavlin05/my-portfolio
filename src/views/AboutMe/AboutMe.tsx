@@ -33,15 +33,10 @@ const AboutMe: React.FC = () => {
               key={info.label}
               className="flex flex-col sm:flex-row sm:gap-x-4"
             >
-              <dt className="shrink-0 sm:w-36 font-bold text-gray-800 dark:text-gray-200">
-                {info.label}
-              </dt>
-              <dd className="text-gray-800 dark:text-gray-300 break-all">
+              <dt className="shrink-0 sm:w-36 font-bold">{info.label}</dt>
+              <dd className="break-all">
                 {info.href ? (
-                  <a
-                    href={info.href}
-                    className="text-blue-600 dark:text-blue-400 hover:underline"
-                  >
+                  <a href={info.href} className="text-link hover:underline">
                     {info.text}
                   </a>
                 ) : (

@@ -1,5 +1,5 @@
 import React from 'react'
-import { twMerge } from 'tailwind-variants'
+import { cn } from 'cn'
 
 type LogoProps = {
   className?: string
@@ -13,7 +13,7 @@ const Logo: React.FC<LogoProps> = ({ className }) => (
     alt=""
     width={64}
     height={64}
-    className={twMerge('w-8 h-8', className)}
+    className={cn('w-8 h-8', className)}
   />
 )
 

@@ -9,8 +9,8 @@ const Footer: React.FC = () => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-200 dark:bg-gray-800 transition-colors duration-300">
-      <div className="max-w-screen-lg mx-auto flex flex-col md:flex-row items-center justify-between gap-4 p-6 text-sm text-gray-700 dark:text-gray-300">
+    <footer className="bg-secondary transition-colors duration-300">
+      <div className="max-w-screen-lg mx-auto flex flex-col md:flex-row items-center justify-between gap-4 p-6 text-sm text-secondary-foreground">
         {/* The year can differ from the prerendered one (built last year). */}
         <p suppressHydrationWarning>
           © {year} {site.name}. {t('footer.rights')}
@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="hover:text-blue-600 dark:hover:text-blue-400"
+            className="hover:text-link"
           >
             <SiGithub className="w-5 h-5" aria-hidden />
           </a>
@@ -33,7 +33,7 @@ const Footer: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="hover:text-blue-600 dark:hover:text-blue-400"
+            className="hover:text-link"
           >
             <FaLinkedin className="w-5 h-5" aria-hidden />
           </a>

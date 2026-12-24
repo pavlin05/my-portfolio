@@ -18,18 +18,18 @@ const SimpleLayout: React.FC = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <SkipLink />
-      <header className="bg-gray-200 dark:bg-gray-800 transition-colors duration-300">
+      <header className="bg-secondary transition-colors duration-300">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 h-16">
           <Link to={home} className="flex items-center gap-2">
             <Logo className="w-7 h-7" />
-            <span className="font-display text-xl font-bold text-gray-800 dark:text-gray-200">
+            <span className="font-display text-xl font-bold text-secondary-foreground">
               Pablo
             </span>
           </Link>
           <div className="flex items-center gap-4">
             <Link
               to={home}
-              className="flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+              className="flex items-center gap-2 text-sm font-medium text-link hover:underline"
             >
               <FaArrowLeft className="w-3 h-3" aria-hidden />
               {/* On small phones only the arrow shows; the text stays

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { twMerge } from 'tailwind-variants'
+import { cn } from 'cn'
 
 type SectionProps = React.HTMLAttributes<HTMLElement> & {
   id?: string
@@ -49,7 +49,7 @@ export const Section: React.FC<SectionProps> = ({
     <section
       ref={ref}
       id={id}
-      className={twMerge(
+      className={cn(
         'reveal flex flex-col px-4 py-12 sm:px-8 md:p-16',
         className,
       )}
@@ -69,10 +69,7 @@ export const SectionSeparator: React.FC<SectionSeparatorProps> = ({
 }) => (
   <div
     aria-hidden
-    className={twMerge(
-      'w-16 h-1 rounded-full bg-blue-600 dark:bg-blue-400 mx-auto mt-4',
-      className,
-    )}
+    className={cn('w-16 h-1 rounded-full bg-link mx-auto mt-4', className)}
     {...props}
   />
 )

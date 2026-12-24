@@ -14,7 +14,7 @@ bun run typecheck  # tsc --noEmit
 bun run test       # Vitest, once (test:watch to keep it running)
 ```
 
-Tests use Vitest and sit next to the code (`*.test.ts`): `src/locales/locales.test.ts` checks that it/en/es have the same keys, `src/hooks/useTypewriter.test.ts` the typing animation, `scripts/csp.test.ts` that the CSP hash in `customHttp.yml` matches the inline script of `index.html`. DOM tests use `// @vitest-environment happy-dom` (jsdom does not run under Bun).
+Tests use Vitest and sit next to the code (`*.test.ts`, `*.test.tsx`): `src/locales/locales.test.ts` checks that it/en/es have the same keys, `src/hooks/useTypewriter.test.ts` the typing animation, `src/views/Admin/Admin.test.tsx` who gets into the admin area, `src/views/Admin/Dashboard.test.tsx` its data (errors, refresh, search, pages), `scripts/csp.test.ts` that the CSP hash in `customHttp.yml` matches the inline script of `index.html`. DOM tests use `// @vitest-environment happy-dom` (jsdom does not run under Bun).
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every push and PR. Dependabot (`.github/dependabot.yml`) opens a weekly PR on `development` with all minor/patch updates; majors come as separate PRs.
 
@@ -26,11 +26,25 @@ Single-page portfolio for Pablo Munoz, built with **React 19 + TypeScript + Vite
 
 ### Routing
 
-Two route groups in `src/App.tsx`:
+Three route groups in `src/App.tsx`:
 
 - `/`, `/en`, `/es` — the single-page portfolio (`views/Portfolio`) in Italian, English and Spanish: the URL sets the language (`src/lib/lang.ts`), the language switcher moves between them, and the inline script in `index.html` sends a person opening `/` with a saved or browser language en/es to `/en` or `/es` (crawlers are not redirected). All sections are stacked vertically; navigation uses plain `#id` links with native smooth scrolling (`scroll-behavior` and `scroll-padding-top` in `src/index.css`); `hooks/useActiveSection.ts` highlights the current section in the navbar. Section IDs: (`home`, `aboutMe`, `skills`, `projects`, `contact`)
   - `src/views/Services` exists but is a placeholder (hardcoded text, no translations). It is commented out in `App.tsx` and not in the navbar.
-- `/animio/*` — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, language switch and theme toggle, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
+- `/animio/*` (except `admin`) — standalone pages for the Animio mobile app (privacy policy, delete account, password reset), inside `SimpleLayout` (small header with a link back to the site, language switch and theme toggle, plus footer). Unknown paths render `views/NotFound` in the same layout. The Animio pages are lazy-loaded (`React.lazy`), so Supabase is only downloaded on those pages.
+- `/animio/admin/*` — private dashboard with Animio's data, for the owner only (`views/Admin`, lazy-loaded, Italian only, no translation keys). Not linked anywhere, `noindex` (meta tag and `X-Robots-Tag` in `customHttp.yml`), not in the sitemap.
+
+### Admin area
+
+- Sign-in: Supabase Auth email + password, then a TOTP code (set up with a QR code the first time). `views/Admin/adminAuth.ts` picks the screen; it is not the protection.
+- The protection is in the database: the `admin_*` SQL functions check the `admin` role (`auth.users.raw_app_meta_data`) and the second factor (`aal2`). They live in the `animio-app` repo (`supabase/migrations/*_admin_dashboard.sql`); change them there with a new migration. Never use the `service_role` key here.
+- `views/Admin/Dashboard.tsx` has four tabs (Panoramica, Installazioni, Contenuti, Utenti), each loading its data when opened. `adminApi.ts` has one typed function per SQL function: keep it in step with the migration. `useAdminData.ts` loads, refreshes and ignores late answers (no TanStack Query); on error `42501` the access is checked again.
+- `UserPage.tsx` (`/animio/admin/users/:userId`, opened from the list) shows one user with pets, visits and medications, for support only. `admin_user_detail` records each call in the `admin_access_log` table (the privacy policy says so) and must never return note texts, medication notes or microchips. Pet photos come from the public `pets-bucket` (`avatar/<pet id>.jpg`). The dashboard stays mounted but hidden behind it, so Back finds the list as it was.
+- `UsersTab.tsx` sorts and filters from the column headers (`ColumnMenu.tsx`); the work is done by `admin_users` in the database, because the list is paged. A new filter needs a parameter there too.
+- Species, visit type, sex and frequency names in `labels.ts` are copied from the app's Italian translations.
+- Only app 2.1.0 or later writes `app_installations`. All its rows are counted (not the admin's); users without rows are shown as "Non identificato".
+- Recharts (about 100 KB) is loaded only with the dashboard. `components/shadcn/chart.tsx` has no colour options (they need a `<style>` tag): give the colour to the mark, e.g. `fill="var(--link)"`.
+- Outside the user page show only counts and account metadata (email, provider, dates, phone), never pet names, note texts, medication names or microchips.
+- `src/lib/supabaseAdmin.ts` is a separate client whose session lives in `sessionStorage`. Sign out with `scope: 'local'`, or the user is signed out of the Animio app too.
 
 ### Prerendering
 
@@ -65,13 +79,14 @@ src/
   views/           # page-level components, one folder per section
   components/
     Navbar/        # sticky nav with dark mode toggle, language switcher, mobile/tablet drawer (below lg)
+    shadcn/        # shadcn/ui components (Button, Card, Badge, Chart, DropdownMenu, Input, Label, Skeleton, Table, Tabs)
     LanguageSwitcher/ ThemeToggle/ # used by Navbar and SimpleLayout
     BackToTop/     # round "back to top" button on the portfolio page
     SkipLink/      # "skip to content" link for keyboard users (targets #main-content)
     Logo/          # the "P" mark next to the name
     Footer/        # footer with copyright, Animio privacy link, GitHub and LinkedIn
     SimpleLayout/  # layout for standalone pages (Animio, 404)
-    Ui/Typography/ # variant-based Typography component (tailwind-variants)
+    Ui/Typography/ # variant-based Typography component (cva)
     Section/       # Section (fades in on first scroll into view) + SectionSeparator (short bar under titles)
   config/
     site.ts        # name, email, social and store links: the only place to change them
@@ -81,6 +96,7 @@ src/
     useQueryLang.ts # syncs i18next language from ?lang= query param
   lib/
     supabase.ts    # Supabase client (used by Animio reset-password flow)
+    supabaseAdmin.ts # Supabase client of the admin area, with its own session
   i18n.ts          # i18next setup
   locales/{it,en,es}.json  # all UI strings, bundled with the code
 public/
@@ -91,7 +107,12 @@ public/
 ### Styling conventions
 
 - Tailwind CSS v4 (via `@tailwindcss/vite` plugin — no `tailwind.config.js`)
-- `tailwind-variants` (`tv()`) for component variants and its `twMerge` (`import { twMerge } from 'tailwind-variants'`) for ad-hoc class overriding
+- **Theme**: the colours of the whole site are CSS variables in `src/index.css` (`:root` light, `.dark` dark), with shadcn's names plus `link` and `heading`. Use the classes (`bg-background`, `bg-muted`, `text-link`, `border-border`), not `bg-white dark:bg-gray-900` pairs
+- **shadcn/ui** components are the **Base UI** ones (`@base-ui/react`, style `base-nova` in `components.json`), not Radix: no `asChild`, use `render={<article />}`. They live in `src/components/shadcn` (not `components/ui`: on Windows it is the same folder as `components/Ui`). Add one with `bunx --bun shadcn@latest add <name>`, then: check that it did not touch `src/index.css`, add missing packages, replace `lucide-react` icons with `react-icons/lu`, run `bun run lint:fix`. `button` and `card` are adapted to the site (sizes, `outlinePrimary`, `render` on Card): do not overwrite them
+- A link that looks like a button is an `<a>`/`<Link>` with `className={buttonVariants({ ... })}`, never `Button` (it would get `role="button"`)
+- The CSP blocks `<style>` tags. In Base UI, ScrollArea and Select add one: wrap them in `<CSPProvider disableStyleElements>`. Test a new component on a build served with the CSP; the dev server has none
+- `cva` (`class-variance-authority`) for component variants and `cn` (`import { cn } from 'cn'`) to merge classes
+- The language menu (`LanguageSwitcher/LanguageMenu.tsx`) is loaded on first use, to keep the menu code (about 40 KB) out of the home
 - Fonts: Inter (body, `font-sans`) and Space Grotesk (headings, `font-display`), self-hosted via `@fontsource-variable/*` imported in `src/main.tsx` and set in `@theme` in `src/index.css`
 - Dark mode uses the `class` strategy — controlled entirely by `useTheme`
 - Path alias `@` → `./src` (configured in `vite.config.mts`)

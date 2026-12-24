@@ -21,6 +21,7 @@ import {
 } from 'react-icons/si'
 import { Section, SectionSeparator } from '../../components/Section/Section.tsx'
 import Typography from '../../components/Ui/Typography'
+import { Card } from '../../components/shadcn/card'
 
 type Skill = {
   label: string
@@ -107,9 +108,9 @@ const Skills: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {groups.map((group) => (
-          <div
+          <Card
             key={group.id}
-            className="flex flex-col gap-4 p-4 sm:p-6 rounded-xl bg-gray-100 dark:bg-gray-800 border border-transparent transition-colors duration-300 hover:border-blue-400 dark:hover:border-blue-500"
+            className="p-4 sm:p-6 bg-muted border-transparent transition-colors duration-300 hover:border-blue-400 dark:hover:border-blue-500"
           >
             <Typography variant="h3" bold className="text-xl">
               {t(`skills.categories.${group.id}`)}
@@ -118,16 +119,14 @@ const Skills: React.FC = () => {
               {group.skills.map(({ label, icon: Icon, className }) => (
                 <li
                   key={label}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-gray-900 shadow-sm transition-[transform,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background shadow-sm transition-[transform,box-shadow] duration-200 hover:shadow-md motion-safe:hover:-translate-y-0.5"
                 >
                   <Icon className={`w-6 h-6 ${className}`} aria-hidden />
-                  <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                    {label}
-                  </span>
+                  <span className="text-sm font-medium">{label}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Card>
         ))}
       </div>
     </Section>

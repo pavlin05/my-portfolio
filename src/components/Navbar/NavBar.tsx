@@ -29,8 +29,8 @@ const NavBar: React.FC = () => {
     <header
       className={`sticky top-0 h-20 z-50 backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 border-b ${
         scrolled || menuOpen
-          ? 'bg-white/80 dark:bg-gray-900/80 border-gray-200 dark:border-gray-800 shadow-md'
-          : 'bg-white/60 dark:bg-gray-900/60 border-transparent'
+          ? 'bg-background/80 border-gray-200 dark:border-gray-800 shadow-md'
+          : 'bg-background/60 border-transparent'
       }`}
     >
       <nav className="h-[inherit] max-w-screen-lg flex items-center justify-between mx-auto p-4 md:p-6">
@@ -52,12 +52,12 @@ const NavBar: React.FC = () => {
               <a
                 href={`#${item}`}
                 aria-current={activeSection === item ? 'location' : undefined}
-                className="relative px-2 py-2 text-gray-800 dark:text-gray-200 cursor-pointer
-                           transition-colors duration-300 hover:text-blue-600 dark:hover:text-blue-400
-                           aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400"
+                className="relative px-2 py-2 text-foreground cursor-pointer
+                           transition-colors duration-300 hover:text-link
+                           aria-[current=location]:font-bold aria-[current=location]:!text-link"
               >
                 {t(`nav.${item}`)}
-                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 group-hover:w-full" />
+                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-link transition-all duration-300 group-hover:w-full" />
               </a>
             </li>
           ))}
@@ -71,7 +71,7 @@ const NavBar: React.FC = () => {
           {/* Hamburger menu (mobile and tablet) */}
           <button
             onClick={() => setMenuOpen((open) => !open)}
-            className="rounded-full text-gray-800 dark:text-gray-200 lg:hidden"
+            className="rounded-full text-foreground lg:hidden"
             aria-label={t('nav.toggleMenu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -84,7 +84,7 @@ const NavBar: React.FC = () => {
       {/* Mobile and tablet menu */}
       <ul
         id="mobile-menu"
-        className={`fixed top-20 w-full h-[calc(100vh-80px)] bg-white dark:bg-gray-900 lg:hidden
+        className={`fixed top-20 w-full h-[calc(100vh-80px)] bg-background lg:hidden
                     transition-[transform,visibility] duration-300 overflow-hidden ${
                       menuOpen ? 'translate-x-0' : '-translate-x-full invisible'
                     }`}
@@ -94,8 +94,8 @@ const NavBar: React.FC = () => {
             <a
               href={`#${item}`}
               aria-current={activeSection === item ? 'location' : undefined}
-              className="w-full text-gray-800 dark:text-gray-200 p-8 text-center
-                         aria-[current=location]:font-bold aria-[current=location]:!text-blue-600 dark:aria-[current=location]:!text-blue-400 aria-[current=location]:underline"
+              className="w-full text-foreground p-8 text-center
+                         aria-[current=location]:font-bold aria-[current=location]:!text-link aria-[current=location]:underline"
               onClick={() => setMenuOpen(false)}
             >
               {t(`nav.${item}`)}
